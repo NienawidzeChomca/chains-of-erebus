@@ -9,7 +9,7 @@ public partial class PickUp : Node2D
 	{
 		_interactable = GetNode<Interactable>("Interactable");
 
-		_interactable.Interact += PickUpItem;
+		_interactable.Interact = PickUpItem;
 	}
 
 	private Task PickUpItem()
