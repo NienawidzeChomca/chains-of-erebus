@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bb27dlx8jlmqr" path="res://scripts/Player.cs" id="1_dovo2"]
 [ext_resource type="Texture2D" uid="uid://dhe3vykuvmvee" path="res://assets/textures/ph_guy_idle.png" id="2_gmlin"]
+[ext_resource type="PackedScene" uid="uid://b1113ewf4g243" path="res://scenes/interactions_template/interacting_component.tscn" id="3_gmlin"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
 atlas = ExtResource("2_gmlin")
@@ -21,6 +22,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
 size = Vector2(6, 16)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_vlew8"]
+radius = 29.017237
+
 [node name="Player" type="CharacterBody2D" unique_id=259839181]
 script = ExtResource("1_dovo2")
 
@@ -32,3 +36,8 @@ offset = Vector2(-2, 0)
 shape = SubResource("RectangleShape2D_vlew8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=996372327]
+
+[node name="InteractingComponent" parent="." unique_id=2103687133 instance=ExtResource("3_gmlin")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractingComponent" unique_id=1740380820]
+shape = SubResource("CircleShape2D_vlew8")

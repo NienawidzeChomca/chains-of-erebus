@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cdqpoaydif3w6"]
 
-[ext_resource type="Script" uid="uid://bj27cyqe4wfo3" path="res://scripts/Interactable.cs" id="1_31slh"]
+[ext_resource type="Script" uid="uid://bj27cyqe4wfo3" path="res://scripts/Interactions/Interactable.cs" id="1_31slh"]
 
 [node name="Interactable" type="Area2D" unique_id=1609115132]
 script = ExtResource("1_31slh")

@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 
 public partial class Interactable : Area2D
 {
@@ -9,5 +10,5 @@ public partial class Interactable : Area2D
 	[Export]
 	public bool IsInteractable = true;
 
-	public Action Interact = () => { };
+	public Func<Task> Interact = () => Task.CompletedTask;
 }

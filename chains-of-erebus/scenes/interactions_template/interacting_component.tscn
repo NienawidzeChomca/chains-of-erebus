@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1113ewf4g243"]
 
-[ext_resource type="Script" uid="uid://bs7p0x0gbbope" path="res://scripts/InteractingComponent.cs" id="1_piltm"]
+[ext_resource type="Script" uid="uid://bs7p0x0gbbope" path="res://scripts/Interactions/InteractingComponent.cs" id="1_piltm"]
 
 [node name="InteractingComponent" type="Area2D" unique_id=2103687133]
 script = ExtResource("1_piltm")
