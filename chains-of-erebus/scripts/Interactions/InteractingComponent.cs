@@ -46,7 +46,7 @@ public partial class InteractingComponent : Area2D
 
 	private void OnAreaEntered(Area2D area)
 	{
-		if (area is Interactable interactable)
+		if (area is Interactable interactable && interactable.IsInteractable)
 		{
 			_currentInteractions.Add(interactable);
 		}
@@ -54,7 +54,7 @@ public partial class InteractingComponent : Area2D
 
 	private void OnAreaExited(Area2D area)
 	{
-		if (area is Interactable interactable)
+		if (area is Interactable interactable && interactable.IsInteractable)
 		{
 			_currentInteractions.Remove(interactable);
 		}
