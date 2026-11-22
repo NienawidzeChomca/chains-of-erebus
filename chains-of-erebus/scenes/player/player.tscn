@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bb27dlx8jlmqr" path="res://scripts/Player.cs" id="1_dovo2"]
 [ext_resource type="Texture2D" uid="uid://dhe3vykuvmvee" path="res://assets/textures/ph_guy_idle.png" id="2_gmlin"]
-[ext_resource type="PackedScene" uid="uid://b1113ewf4g243" path="res://scenes/interactions_template/interacting_component.tscn" id="3_gmlin"]
+[ext_resource type="PackedScene" uid="uid://b1113ewf4g243" path="res://scenes/interactions_templates/interacting_component.tscn" id="3_gmlin"]
+
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
 atlas = ExtResource("2_gmlin")
