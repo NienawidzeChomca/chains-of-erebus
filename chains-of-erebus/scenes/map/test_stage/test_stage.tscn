@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6048hj2t1bxi"]
 
 [ext_resource type="PackedScene" uid="uid://diqis0kwcdqlc" path="res://scenes/player/player.tscn" id="1_3t7a3"]
-[ext_resource type="PackedScene" uid="uid://cv4ptv0adrg0o" path="res://scenes/pick_up/pick_up.tscn" id="2_ugr3n"]
+[ext_resource type="PackedScene" uid="uid://cv4ptv0adrg0o" path="res://scenes/keys/key.tscn" id="2_ugr3n"]
 
 [node name="TestStage" type="Node2D" unique_id=1646834036]
 
@@ -12,14 +12,6 @@ color = Color(0.4351923, 0.43519226, 0.43519226, 1)
 
 [node name="Player" parent="." unique_id=259839181 instance=ExtResource("1_3t7a3")]
 
-[node name="PickUp" parent="." unique_id=2079918642 instance=ExtResource("2_ugr3n")]
-position = Vector2(117, 78)
-
-[node name="PickUp2" parent="." unique_id=1533796459 instance=ExtResource("2_ugr3n")]
-position = Vector2(137, 32)
-
-[node name="PickUp3" parent="." unique_id=1385762836 instance=ExtResource("2_ugr3n")]
-position = Vector2(34, 68)
-
-[node name="PickUp4" parent="." unique_id=844037098 instance=ExtResource("2_ugr3n")]
-position = Vector2(76, 12)
+[node name="Key" parent="." unique_id=2079918642 instance=ExtResource("2_ugr3n")]
+position = Vector2(122, 3)
+_keyName = "test-key"

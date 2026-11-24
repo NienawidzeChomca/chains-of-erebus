@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cv4ptv0adrg0o"]
+
+[ext_resource type="Script" uid="uid://dtyni2nit24xc" path="res://scenes/keys/Key.cs" id="1_grkom"]
+[ext_resource type="Texture2D" uid="uid://rojhur7bai1x" path="res://assets/textures/icon.svg" id="2_0et3k"]
+[ext_resource type="PackedScene" uid="uid://cdqpoaydif3w6" path="res://scenes/interactions_templates/interactable.tscn" id="3_d5wit"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vlew8"]
+radius = 29.614185
+
+[node name="Key" type="Node2D" unique_id=2079918642]
+script = ExtResource("1_grkom")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1242673834]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_0et3k")
+
+[node name="Interactable" parent="." unique_id=1609115132 instance=ExtResource("3_d5wit")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=2100806186]
+shape = SubResource("CircleShape2D_vlew8")
