@@ -14,11 +14,11 @@ public partial class Player : CharacterBody2D
 
 	private PlayerState _currState = PlayerState.Idle;
 	
-	[Export] private float _walkSpeed = 300.0f;
-	[Export] private float _sprintSpeed = 450.0f;
-	[Export] private float _crouchSpeed = 150.0f;
+	[Export] private float _walkSpeed = 150.0f;
+	[Export] private float _sprintSpeed = 225.0f;
+	[Export] private float _crouchSpeed = 75.0f;
 
-	[Export] private float _rollSpeed = 600f;
+	[Export] private float _rollSpeed = 300f;
 	[Export] private float _rollDuration = 0.2f;
 	[Export] private float _rollCooldown = 0.4f;
 
@@ -29,6 +29,13 @@ public partial class Player : CharacterBody2D
 	private Vector2 _direction = Vector2.Zero;
 	private Vector2 _rollDirection = Vector2.Zero;
 	private Vector2 _lastDirection = Vector2.Zero;
+
+	private PlayerCombat _combat;
+
+	public override void _Ready()
+	{
+		_combat = GetNode<PlayerCombat>("AttackArea");
+	}
 
 	public override void _PhysicsProcess(double delta)
 	{
@@ -42,6 +49,8 @@ public partial class Player : CharacterBody2D
 		}
 
 		UpdateState();
+		
+		if(Input.IsActionJustPressed("attack_main") && _currState != PlayerState.Rolling) _combat.Attack();
 
 		switch (_currState)
 		{
