@@ -3,28 +3,25 @@ using System;
 
 public partial class Enemy : Node
 {
-	[Export]
-	public string EnemyName = "";
-	[Export]
-	public int Damage = 10;
-	public int Hp = 100;
-
+	[Export] private string _name = "";
+	[Export] private int _damage = 10;
+	[Export] private int _hp = 100;
+	[Export] private float _movementSpeed = 0.0f;
 	
 	public void TakeDamage(int amount)
 	{
-		if (amount <= 0 || Hp <= 0) return;
+		if (amount <= 0 || _hp <= 0) return;
 
-		Hp = Math.Max(0, Hp - amount);
+		_hp = Math.Max(0, _hp - amount);
 
-		GD.Print($"Enemy {EnemyName} took {amount} damage. Hp: {Hp}");
+		GD.Print($"Enemy {_name} took {amount} damage. Hp: {_hp}");
 
-		if(Hp == 0) Die();
+		if(_hp == 0) Die();
 	}
 
 	private void Die()
 	{
-		GD.Print($"Enemy {EnemyName} got killed");
+		GD.Print($"Enemy {_name} got killed");
 		QueueFree();
 	}
-	
 }
