@@ -8,6 +8,7 @@ public partial class Player : CharacterBody2D
 		Idle,
 		Walking,
 		Running,
+		Crouching,
 		Rolling
 	}
 
@@ -15,6 +16,7 @@ public partial class Player : CharacterBody2D
 	
 	[Export] private float _walkSpeed = 300.0f;
 	[Export] private float _sprintSpeed = 450.0f;
+	[Export] private float _crouchSpeed = 150.0f;
 
 	[Export] private float _rollSpeed = 600f;
 	[Export] private float _rollDuration = 0.2f;
@@ -51,6 +53,9 @@ public partial class Player : CharacterBody2D
 				break;
 			case PlayerState.Running:
 				HandleMovement(_sprintSpeed);
+				break;
+			case PlayerState.Crouching:
+				HandleMovement(_crouchSpeed);
 				break;
 			case PlayerState.Rolling:
 				HandleRolling(deltaTime);
@@ -104,10 +109,15 @@ public partial class Player : CharacterBody2D
 		{
 			return PlayerState.Idle;
 		}
+		if (Input.IsActionPressed("crouch"))
+		{
+			return PlayerState.Crouching;
+		}
 		if (Input.IsActionPressed("sprint"))
 		{
 			return PlayerState.Running;
 		}
+		
 		
 		return PlayerState.Walking;
 	}
