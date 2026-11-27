@@ -14,7 +14,7 @@ public partial class Player : CharacterBody2D
 	private float rollTimer = 0f;
 	private float cooldownTimer = 0f;
 	
-	private Vector2 rollDirection = Vector2.Right;
+	private Vector2 rollDirection = Vector2.Zero;
 
 	public override void _PhysicsProcess(double delta)
 	{
