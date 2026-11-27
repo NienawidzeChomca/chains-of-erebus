@@ -26,7 +26,7 @@ public partial class Player : CharacterBody2D
 	
 	private Vector2 _direction = Vector2.Zero;
 	private Vector2 _rollDirection = Vector2.Zero;
-	
+	private Vector2 _lastDirection = Vector2.Zero;
 
 	public override void _PhysicsProcess(double delta)
 	{
@@ -64,7 +64,7 @@ public partial class Player : CharacterBody2D
 	{
 		_direction = Input.GetVector("left", "right", "up", "down")
 			.Normalized();
-		
+		if (_direction != Vector2.Zero) _lastDirection = _direction;
 	}
 
 	private void UpdateState()
@@ -86,6 +86,8 @@ public partial class Player : CharacterBody2D
 
 	private void HandleRolling(float deltaTime)
 	{
+		if (_rollDirection == Vector2.Zero) _rollDirection = _lastDirection;
+		
 		Velocity = _rollDirection * _rollSpeed;
 
 		_rollTimer -= deltaTime;
