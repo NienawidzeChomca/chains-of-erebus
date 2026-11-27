@@ -43,11 +43,14 @@ shape = SubResource("RectangleShape2D_vlew8")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=996372327]
 
 [node name="InteractingComponent" parent="." unique_id=2103687133 instance=ExtResource("3_gmlin")]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractingComponent" unique_id=1740380820]
 shape = SubResource("CircleShape2D_vlew8")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=1842025115]
+collision_layer = 0
 collision_mask = 4
 script = ExtResource("4_lvxji")
 

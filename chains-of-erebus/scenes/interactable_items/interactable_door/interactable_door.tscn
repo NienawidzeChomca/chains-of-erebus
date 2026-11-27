@@ -7,6 +7,66 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_126ht"]
 size = Vector2(20, 10)
 
+[sub_resource type="Animation" id="Animation_pl8qb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_wnaku"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.36862746)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6diow"]
+_data = {
+&"RESET": SubResource("Animation_pl8qb"),
+&"open": SubResource("Animation_wnaku")
+}
+
 [node name="InteractableDoor" type="StaticBody2D" unique_id=1967251368]
 collision_mask = 0
 script = ExtResource("1_pl8qb")
@@ -20,3 +80,6 @@ texture = ExtResource("1_6boqy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=443546313]
 position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_126ht")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1273352043]
+libraries/ = SubResource("AnimationLibrary_6diow")
