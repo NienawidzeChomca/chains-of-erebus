@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://diqis0kwcdqlc" path="res://scenes/player/player.tscn" id="1_3t7a3"]
 [ext_resource type="PackedScene" uid="uid://cv4ptv0adrg0o" path="res://scenes/interactable_items/keys/key.tscn" id="2_ugr3n"]
 [ext_resource type="PackedScene" uid="uid://c3ofs5j72ys4t" path="res://scenes/interactable_items/interactable_door/interactable_door.tscn" id="3_we005"]
+[ext_resource type="PackedScene" uid="uid://cdin1jqnrg2yh" path="res://scenes/AI/training_dummy/TrainingDummy.tscn" id="4_xleks"]
 
 [node name="TestStage" type="Node2D" unique_id=1646834036]
 
@@ -21,3 +22,6 @@ _keyName = "test-key"
 position = Vector2(87, 87)
 _keyName = "test-key"
 _openedFlag = "test-doors"
+
+[node name="TrainingDummy" parent="." unique_id=1096103498 instance=ExtResource("4_xleks")]
+position = Vector2(172, 52)

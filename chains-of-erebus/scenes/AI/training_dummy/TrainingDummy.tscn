@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cdin1jqnrg2yh"]
+
+[ext_resource type="Script" uid="uid://fs7sae018tg0" path="res://scripts/models/Enemy.cs" id="1_86nfr"]
+[ext_resource type="Texture2D" uid="uid://bq3gsbayjwroh" path="res://assets/textures/temp_enemy.png" id="1_mdsb6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fwoe2"]
+size = Vector2(38, 50)
+
+[node name="TrainingDummy" type="CharacterBody2D" unique_id=1096103498]
+script = ExtResource("1_86nfr")
+_name = "Training Dummy"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1321276353]
+scale = Vector2(0.1, 0.102)
+texture = ExtResource("1_mdsb6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1051092674]
+shape = SubResource("RectangleShape2D_fwoe2")
+
+[node name="RespawnTimer" type="Timer" parent="." unique_id=1097071036]
+wait_time = 3.0
