@@ -3,66 +3,130 @@ using System;
 
 public partial class Player : CharacterBody2D
 {
-	[Export] public float Speed = 300.0f;
-	[Export] public float SprintSpeed = 450.0f;
+	private enum PlayerState
+	{
+		Idle,
+		Walking,
+		Running,
+		Rolling
+	}
 
-	[Export] public float RollSpeed = 600f;
-	[Export] public float RollDuration = 0.2f;
-	[Export] public float RollCooldown = 0.4f;
-
-	private bool isRolling = false;
-	private float rollTimer = 0f;
-	private float cooldownTimer = 0f;
+	private PlayerState _currState = PlayerState.Idle;
 	
-	private Vector2 rollDirection = Vector2.Zero;
+	[Export] private float _walkSpeed = 300.0f;
+	[Export] private float _sprintSpeed = 450.0f;
+
+	[Export] private float _rollSpeed = 600f;
+	[Export] private float _rollDuration = 0.2f;
+	[Export] private float _rollCooldown = 0.4f;
+
+	private bool _isRolling = false;
+	private float _rollTimer = 0f;
+	private float _cooldownTimer = 0f;
+	
+	private Vector2 _direction = Vector2.Zero;
+	private Vector2 _rollDirection = Vector2.Zero;
+	
 
 	public override void _PhysicsProcess(double delta)
 	{
 		float deltaTime = (float)delta;
-		
-		Vector2 direction = Input.GetVector("left", "right", "up", "down");
-		
-		// calculate remaining cooldown time
-		if (cooldownTimer > 0)
+
+		ReadInput();
+
+		if (_cooldownTimer > 0)
 		{
-			cooldownTimer -= deltaTime;
+			_cooldownTimer -= deltaTime;
+		}
+
+		UpdateState();
+
+		switch (_currState)
+		{
+			case PlayerState.Idle:
+				Velocity = Vector2.Zero;
+				break;
+			case PlayerState.Walking:
+				HandleMovement(_walkSpeed);
+				break;
+			case PlayerState.Running:
+				HandleMovement(_sprintSpeed);
+				break;
+			case PlayerState.Rolling:
+				HandleRolling(deltaTime);
+				break;
+		}
+
+		MoveAndSlide();
+	}
+
+	private void ReadInput()
+	{
+		_direction = Input.GetVector("left", "right", "up", "down")
+			.Normalized();
+		
+	}
+
+	private void UpdateState()
+	{
+		if (_currState == PlayerState.Rolling) return;
+
+		if (Input.IsActionJustPressed("roll") && _cooldownTimer <= 0f)
+		{
+			ChangeState(PlayerState.Rolling);
+			return;
+		}
+		ChangeState(GetMovementState());
+	}
+
+	private void HandleMovement(float speed)
+	{
+		Velocity = _direction * speed;
+	}
+
+	private void HandleRolling(float deltaTime)
+	{
+		Velocity = _rollDirection * _rollSpeed;
+
+		_rollTimer -= deltaTime;
+
+		if (_rollTimer <= 0f)
+		{
+			ChangeState(GetMovementState());
+		}
+	}
+
+	private PlayerState GetMovementState()
+	{
+		if (_direction == Vector2.Zero)
+		{
+			return PlayerState.Idle;
+		}
+		if (Input.IsActionPressed("sprint"))
+		{
+			return PlayerState.Running;
 		}
 		
-		// roll start
-		if (!isRolling &&
-		    cooldownTimer <= 0 &&
-		    Input.IsActionJustPressed("roll"))
+		return PlayerState.Walking;
+	}
+
+	private void ChangeState(PlayerState newState)
+	{
+		if (_currState == newState) return;
+
+		if (_currState == PlayerState.Rolling)
 		{
-			isRolling = true;
-			rollDirection = direction;
-			rollTimer = RollDuration;
+			_cooldownTimer = _rollCooldown;
 		}
-		
-		// rolling movement
-		if (isRolling)
+
+		_currState = newState;
+
+		if (_currState == PlayerState.Rolling)
 		{
-			Velocity = rollDirection * RollSpeed;
-
-			rollTimer -= deltaTime;
-
-			if (rollTimer <= 0)
-			{
-				isRolling = false;
-				cooldownTimer = RollCooldown;
-			}
-
+			_rollDirection = _direction;
+			_rollTimer = _rollDuration;
+			
 			GD.Print("ULTIMATE ROLL ACTIVATED ❗❗❗");
 		}
-		// regular movement
-		else
-		{
-			bool isSprinting = Input.IsActionPressed("sprint");
-
-			float currentSpeed = isSprinting ? SprintSpeed : Speed;
-
-			Velocity = direction * currentSpeed;
-		}
-		
-		MoveAndSlide();
 	}
 }
