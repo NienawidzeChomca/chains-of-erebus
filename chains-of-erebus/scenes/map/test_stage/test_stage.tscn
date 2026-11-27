@@ -13,6 +13,7 @@ offset_bottom = 100.0
 color = Color(0.4351923, 0.43519226, 0.43519226, 1)
 
 [node name="Player" parent="." unique_id=259839181 instance=ExtResource("1_3t7a3")]
+collision_mask = 7
 
 [node name="Key" parent="." unique_id=2079918642 instance=ExtResource("2_ugr3n")]
 position = Vector2(122, 3)
