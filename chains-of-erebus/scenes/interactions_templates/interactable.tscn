@@ -2,5 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bj27cyqe4wfo3" path="res://scenes/interactions_templates/Interactable.cs" id="1_31slh"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_126ht"]
+radius = 20.0
+
 [node name="Interactable" type="Area2D" unique_id=1609115132]
 script = ExtResource("1_31slh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1315345803]
+shape = SubResource("CircleShape2D_126ht")

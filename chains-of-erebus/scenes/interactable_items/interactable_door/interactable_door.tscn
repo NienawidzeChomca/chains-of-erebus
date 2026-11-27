@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c3ofs5j72ys4t"]
+
+[ext_resource type="Texture2D" uid="uid://rojhur7bai1x" path="res://assets/textures/icon.svg" id="1_6boqy"]
+[ext_resource type="Script" uid="uid://donugp0ljeckm" path="res://scenes/interactable_items/interactable_door/InteractableDoor.cs" id="1_pl8qb"]
+[ext_resource type="PackedScene" uid="uid://cdqpoaydif3w6" path="res://scenes/interactions_templates/interactable.tscn" id="2_pl8qb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_126ht"]
+size = Vector2(20, 10)
+
+[node name="InteractableDoor" type="StaticBody2D" unique_id=1967251368]
+collision_mask = 0
+script = ExtResource("1_pl8qb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1888560347]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_6boqy")
+
+[node name="Interactable" parent="." unique_id=1609115132 instance=ExtResource("2_pl8qb")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=443546313]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_126ht")

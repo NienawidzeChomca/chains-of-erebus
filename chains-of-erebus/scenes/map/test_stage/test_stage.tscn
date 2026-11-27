@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://c6048hj2t1bxi"]
 
 [ext_resource type="PackedScene" uid="uid://diqis0kwcdqlc" path="res://scenes/player/player.tscn" id="1_3t7a3"]
-[ext_resource type="PackedScene" uid="uid://cv4ptv0adrg0o" path="res://scenes/keys/key.tscn" id="2_ugr3n"]
+[ext_resource type="PackedScene" uid="uid://cv4ptv0adrg0o" path="res://scenes/interactable_items/keys/key.tscn" id="2_ugr3n"]
+[ext_resource type="PackedScene" uid="uid://c3ofs5j72ys4t" path="res://scenes/interactable_items/interactable_door/interactable_door.tscn" id="3_we005"]
 
 [node name="TestStage" type="Node2D" unique_id=1646834036]
 
@@ -15,3 +16,8 @@ color = Color(0.4351923, 0.43519226, 0.43519226, 1)
 [node name="Key" parent="." unique_id=2079918642 instance=ExtResource("2_ugr3n")]
 position = Vector2(122, 3)
 _keyName = "test-key"
+
+[node name="InteractableDoor" parent="." unique_id=1967251368 instance=ExtResource("3_we005")]
+position = Vector2(87, 87)
+_keyName = "test-key"
+_openedFlag = "test-doors"
