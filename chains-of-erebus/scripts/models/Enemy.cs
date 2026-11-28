@@ -1,31 +1,25 @@
 using Godot;
 using System;
 
-public partial class Enemy : Node2D
+public partial class Enemy : CharacterBody2D
 {
-	[Export] private string _name = "";
-	[Export] private int _damage = 10;
-	[Export] private int _maxHp = 100;
-	[Export] private float _movementSpeed = 0.0f;
-
-	[Export] private float _respawnTime = 3.0f;
-
-	private bool _isDead = false;
-	private Vector2 _spawnPosition;
-	private CollisionShape2D _collisionShape2D;
-	
-	private int _hp;
+	[Export] protected string _name = "";
+	[Export] protected int _damage = 10;
+	[Export] protected int _maxHp = 100;
+	[Export] protected float _movementSpeed = 0.0f;
+	protected CollisionShape2D _collisionShape2D;
+	public bool IsDead => _hp <= 0;
+	protected int _hp;
 
 	public override void _Ready()
 	{
 		_collisionShape2D = GetNode<CollisionShape2D>("CollisionShape2D");
-		_spawnPosition = GlobalPosition;
 		_hp = _maxHp;
 	}
 
 	public void TakeDamage(int amount)
 	{
-		if (amount <= 0 || _hp <= 0 || _isDead) return;
+		if (amount <= 0 || IsDead) return;
 
 		_hp = Math.Max(0, _hp - amount);
 
@@ -34,28 +28,10 @@ public partial class Enemy : Node2D
 		if(_hp == 0) Die();
 	}
 
-	private async void Die()
+	protected virtual void Die()
 	{
-		_isDead = true;
 		GD.Print($"Enemy {_name} got killed");
 		
-		Hide();
-		_collisionShape2D.SetDeferred("disabled", true);
-		
-		await ToSignal(GetTree().CreateTimer(_respawnTime), "timeout");
-
-		Respawn();
-	}
-
-	private void Respawn()
-	{
-		GlobalPosition = _spawnPosition;
-		_hp = _maxHp;
-		_isDead = false;
-		
-		_collisionShape2D.SetDeferred("disabled", false);
-		Show();
-		
-		GD.Print($"Enemy {_name} respawned");
+		QueueFree();
 	}
 }

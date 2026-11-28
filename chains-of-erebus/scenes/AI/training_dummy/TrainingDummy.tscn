@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cdin1jqnrg2yh"]
 
-[ext_resource type="Script" uid="uid://fs7sae018tg0" path="res://scripts/models/Enemy.cs" id="1_86nfr"]
+[ext_resource type="Script" uid="uid://cvjlhbx8ap5np" path="res://scenes/AI/training_dummy/TrainingDummy.cs" id="1_86nfr"]
 [ext_resource type="Texture2D" uid="uid://bq3gsbayjwroh" path="res://assets/textures/temp_enemy.png" id="1_mdsb6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fwoe2"]

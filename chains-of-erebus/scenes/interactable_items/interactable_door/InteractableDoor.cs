@@ -49,6 +49,6 @@ public partial class InteractableDoor : Door
 
 		_interactable.QueueFree();
 		_animationPlayer.Play("open");
-    	_animationPlayer.Seek(_animationPlayer.CurrentAnimationLength, true);
+		_animationPlayer.Seek(_animationPlayer.CurrentAnimationLength, true);
 	}
 }
