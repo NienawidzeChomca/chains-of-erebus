@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://diqis0kwcdqlc" path="res://scenes/player/player.tscn" id="1_3t7a3"]
 [ext_resource type="PackedScene" uid="uid://cv4ptv0adrg0o" path="res://scenes/interactable_items/keys/key.tscn" id="2_ugr3n"]
-[ext_resource type="PackedScene" uid="uid://c3ofs5j72ys4t" path="res://scenes/interactable_items/interactable_door/interactable_door.tscn" id="3_we005"]
+[ext_resource type="PackedScene" uid="uid://dxl25akdclepo" path="res://scenes/interactable_items/doors/door.tscn" id="4_1ol3l"]
 [ext_resource type="PackedScene" uid="uid://cdin1jqnrg2yh" path="res://scenes/AI/training_dummy/TrainingDummy.tscn" id="4_xleks"]
 
 [node name="TestStage" type="Node2D" unique_id=1646834036]
@@ -19,10 +19,20 @@ collision_mask = 7
 position = Vector2(122, 3)
 _keyName = "test-key"
 
-[node name="InteractableDoor" parent="." unique_id=1967251368 instance=ExtResource("3_we005")]
-position = Vector2(87, 87)
-_keyName = "test-key"
-_openedFlag = "test-doors"
-
 [node name="TrainingDummy" parent="." unique_id=1096103498 instance=ExtResource("4_xleks")]
 position = Vector2(172, 52)
+
+[node name="Door" parent="." unique_id=1613437025 instance=ExtResource("4_1ol3l")]
+position = Vector2(99, 82)
+_openedFlag = "test-door-1"
+_keyName = "test-key"
+_canBeInteractedWith = true
+
+[node name="Door2" parent="." unique_id=1566664577 instance=ExtResource("4_1ol3l")]
+position = Vector2(10, 82)
+_openedFlag = "test-door-3"
+
+[node name="Door3" parent="." unique_id=128655812 instance=ExtResource("4_1ol3l")]
+position = Vector2(54, 83)
+_openedFlag = "test-door-2"
+_canBeInteractedWith = true

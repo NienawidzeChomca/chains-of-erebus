@@ -1,10 +1,10 @@
-[gd_scene format=3 uid="uid://c3ofs5j72ys4t"]
+[gd_scene format=3 uid="uid://dxl25akdclepo"]
 
-[ext_resource type="Texture2D" uid="uid://rojhur7bai1x" path="res://assets/textures/icon.svg" id="1_6boqy"]
-[ext_resource type="Script" uid="uid://donugp0ljeckm" path="res://scenes/interactable_items/interactable_door/InteractableDoor.cs" id="1_pl8qb"]
-[ext_resource type="PackedScene" uid="uid://cdqpoaydif3w6" path="res://scenes/interactions_templates/interactable.tscn" id="2_pl8qb"]
+[ext_resource type="Script" uid="uid://by6bpenf8abvm" path="res://scenes/interactable_items/doors/Door.cs" id="1_g1tmy"]
+[ext_resource type="Texture2D" uid="uid://rojhur7bai1x" path="res://assets/textures/icon.svg" id="2_0va0k"]
+[ext_resource type="PackedScene" uid="uid://cdqpoaydif3w6" path="res://scenes/interactions_templates/interactable.tscn" id="3_o1cpt"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_126ht"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vjnj"]
 size = Vector2(20, 10)
 
 [sub_resource type="Animation" id="Animation_pl8qb"]
@@ -61,25 +61,24 @@ tracks/1/keys = {
 "values": [false, true]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_6diow"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dwqg4"]
 _data = {
 &"RESET": SubResource("Animation_pl8qb"),
 &"open": SubResource("Animation_wnaku")
 }
 
-[node name="InteractableDoor" type="StaticBody2D" unique_id=1967251368]
-collision_mask = 0
-script = ExtResource("1_pl8qb")
+[node name="Door" type="StaticBody2D" unique_id=1613437025]
+script = ExtResource("1_g1tmy")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1888560347]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=740374130]
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("1_6boqy")
+texture = ExtResource("2_0va0k")
 
-[node name="Interactable" parent="." unique_id=1609115132 instance=ExtResource("2_pl8qb")]
+[node name="Interactable" parent="." unique_id=1609115132 instance=ExtResource("3_o1cpt")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=443546313]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1568228727]
 position = Vector2(0, 5)
-shape = SubResource("RectangleShape2D_126ht")
+shape = SubResource("RectangleShape2D_2vjnj")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1273352043]
-libraries/ = SubResource("AnimationLibrary_6diow")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=752371964]
+libraries/ = SubResource("AnimationLibrary_dwqg4")
