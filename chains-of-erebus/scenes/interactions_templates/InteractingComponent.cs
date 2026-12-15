@@ -25,6 +25,7 @@ public partial class InteractingComponent : Area2D
 		{
 			_nearest = null;
 		}
+		// GD.Print($"Can interact: {CanInteract}"); // for debugging
 	}
 
 	public override async void _Input(InputEvent @event)

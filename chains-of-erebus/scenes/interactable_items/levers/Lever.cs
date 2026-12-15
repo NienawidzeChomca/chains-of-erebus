@@ -24,7 +24,7 @@ public partial class Lever : Node2D
 			return;
 
 		_isBusy = true;
-		_interactable.Monitorable = false;
+		_interactable.IsInteractable = false;
 		_isTurnedOn = !_isTurnedOn;
 
 		List<Task> tasks = new();
@@ -40,7 +40,7 @@ public partial class Lever : Node2D
 		await Task.WhenAll(tasks);
 
 		if(_isReusable)
-			_interactable.Monitorable = true;
+			_interactable.IsInteractable = true;
 
 		_isBusy = false;
 	}

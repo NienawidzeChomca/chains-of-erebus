@@ -20,7 +20,7 @@ public partial class Door : Node, IReceiver
 		_interactable = GetNode<Interactable>("Interactable");
 		_flags = GetNode<GlobalFlags>("/root/GlobalFlags");
 
-		_interactable.Monitorable = _canBeInteractedWith;
+		_interactable.IsInteractable = _canBeInteractedWith;
 		
 		if (_canBeInteractedWith)
 			_interactable.Interact += TryToOpen;
@@ -67,7 +67,7 @@ public partial class Door : Node, IReceiver
 		if (HasFlag)
 			_flags.PlayerFlags.Add(OpenedFlag);
 
-		_interactable.Monitorable = false;
+		_interactable.IsInteractable = false;
 
 		await PlayAnimation("open");
 
@@ -91,13 +91,13 @@ public partial class Door : Node, IReceiver
 		else
 			await PlayAnimationBackwards("open");
 
-		_interactable.Monitorable = _canBeInteractedWith;
+		_interactable.IsInteractable = _canBeInteractedWith;
 		_isAnimating = false;
 	}
 
 	private void SetOpenedImmediately()
 	{
-		_interactable.Monitorable = false;
+		_interactable.IsInteractable = false;
 		_animationPlayer.Play("open");
 		_animationPlayer.Seek(
 			_animationPlayer.CurrentAnimationLength,
