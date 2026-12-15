@@ -30,3 +30,6 @@ mono_crash.*.json
 
 # visual studio code
 .vscode/
+
+#Godot Super Wakatime addon
+/chains-of-erebus/addons/godot_super-wakatime

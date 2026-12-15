@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cjbllmghs8gkp"]
+
+[ext_resource type="Script" uid="uid://4rvd8ecg4o7" path="res://scenes/interactable_items/levers/Lever.cs" id="1_7eggk"]
+[ext_resource type="Texture2D" uid="uid://rojhur7bai1x" path="res://assets/textures/icon.svg" id="1_lc4fv"]
+[ext_resource type="PackedScene" uid="uid://cdqpoaydif3w6" path="res://scenes/interactions_templates/interactable.tscn" id="2_7eggk"]
+
+[node name="Lever" type="Node2D" unique_id=312573761]
+script = ExtResource("1_7eggk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1100203339]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_lc4fv")
+
+[node name="Interactable" parent="." unique_id=1609115132 instance=ExtResource("2_7eggk")]

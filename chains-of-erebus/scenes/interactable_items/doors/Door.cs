@@ -21,7 +21,9 @@ public partial class Door : Node, IReceiver
 		_flags = GetNode<GlobalFlags>("/root/GlobalFlags");
 
 		_interactable.Monitorable = _canBeInteractedWith;
-		_interactable.Interact = _canBeInteractedWith ? TryToOpen : null;
+		
+		if (_canBeInteractedWith)
+			_interactable.Interact += TryToOpen;
 
 		if (HasFlag && _flags.PlayerFlags.Contains(OpenedFlag))
 		{

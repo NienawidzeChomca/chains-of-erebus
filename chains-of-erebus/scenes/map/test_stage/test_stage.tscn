@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cv4ptv0adrg0o" path="res://scenes/interactable_items/keys/key.tscn" id="2_ugr3n"]
 [ext_resource type="PackedScene" uid="uid://dxl25akdclepo" path="res://scenes/interactable_items/doors/door.tscn" id="4_1ol3l"]
 [ext_resource type="PackedScene" uid="uid://cdin1jqnrg2yh" path="res://scenes/AI/training_dummy/TrainingDummy.tscn" id="4_xleks"]
+[ext_resource type="PackedScene" uid="uid://cjbllmghs8gkp" path="res://scenes/interactable_items/levers/lever.tscn" id="5_1ol3l"]
 
 [node name="TestStage" type="Node2D" unique_id=1646834036]
 
@@ -33,3 +34,7 @@ position = Vector2(10, 82)
 [node name="Door3" parent="." unique_id=128655812 instance=ExtResource("4_1ol3l")]
 position = Vector2(54, 83)
 _canBeInteractedWith = true
+
+[node name="Lever" parent="." unique_id=312573761 node_paths=PackedStringArray("_receiverNodes") instance=ExtResource("5_1ol3l")]
+position = Vector2(65, 43)
+_receiverNodes = [NodePath("../Door2"), NodePath("../Door3")]
