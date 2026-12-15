@@ -24,15 +24,12 @@ position = Vector2(172, 52)
 
 [node name="Door" parent="." unique_id=1613437025 instance=ExtResource("4_1ol3l")]
 position = Vector2(99, 82)
-_openedFlag = "test-door-1"
 _keyName = "test-key"
 _canBeInteractedWith = true
 
 [node name="Door2" parent="." unique_id=1566664577 instance=ExtResource("4_1ol3l")]
 position = Vector2(10, 82)
-_openedFlag = "test-door-3"
 
 [node name="Door3" parent="." unique_id=128655812 instance=ExtResource("4_1ol3l")]
 position = Vector2(54, 83)
-_openedFlag = "test-door-2"
 _canBeInteractedWith = true
