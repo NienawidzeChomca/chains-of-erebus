@@ -17,6 +17,7 @@ public partial class InteractingComponent : Area2D
 	{
 		if (_currentInteractions.Count > 0 && CanInteract)
 		{
+			// To Do needs to be reworked to skip interactables with IsInteractable == false
 			_nearest = _currentInteractions.MinBy(
 				area => GlobalPosition.DistanceSquaredTo(area.GlobalPosition)
 			);

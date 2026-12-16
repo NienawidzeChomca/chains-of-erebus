@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 public partial class Key : Node2D
 {
-	[Export]
-	private string _keyName;
+	// After interaction _keyName is added to player flags
+	[Export] private string _keyName;
 	private Interactable _interactable;
 	private GlobalFlags _flags;
 	public override void _Ready()

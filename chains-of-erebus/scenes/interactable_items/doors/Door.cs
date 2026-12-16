@@ -1,14 +1,18 @@
 using Godot;
 using System.Threading.Tasks;
 
-public partial class Door : Node, IReceiver
+public partial class Door : BasicAnimations, IReceiver
 {
+	// Flag that is emitted when door is opened
+	// If this flag is already in PlayerFlags - doors get opened automatically
 	[Export] public string OpenedFlag;
+	
+	// Only matters when doors are interactable, if empty then doors need no key to be opened
+	// Levers skip over keys (wouldn't make much sense)
 	[Export] private string _keyName = "";
 	[Export] private bool _canBeInteractedWith = false;
 
 	private Interactable _interactable;
-	private AnimationPlayer _animationPlayer;
 	private GlobalFlags _flags;
 	private bool _isOpen = false;
 	private bool _isAnimating = false;
@@ -28,7 +32,8 @@ public partial class Door : Node, IReceiver
 		if (HasFlag && _flags.PlayerFlags.Contains(OpenedFlag))
 		{
 			_isOpen = true;
-			SetOpenedImmediately();
+			_interactable.IsInteractable = false;
+			SetImmediately("open");
 		}
 	}
 
@@ -40,6 +45,7 @@ public partial class Door : Node, IReceiver
 			await Close();
 	}
 
+	// Function when player tries to interact with the doors, is skipped when using Receive()
 	private Task TryToOpen()
 	{
 		GD.Print($"Door {OpenedFlag} was interacted with.");
@@ -95,34 +101,7 @@ public partial class Door : Node, IReceiver
 		_isAnimating = false;
 	}
 
-	private void SetOpenedImmediately()
-	{
-		_interactable.IsInteractable = false;
-		_animationPlayer.Play("open");
-		_animationPlayer.Seek(
-			_animationPlayer.CurrentAnimationLength,
-			true
-		);
-	}
-
-	private async Task PlayAnimation(string animation)
-	{
-		_animationPlayer.Play(animation);
-		await ToSignal(
-			_animationPlayer,
-			AnimationPlayer.SignalName.AnimationFinished
-		);
-	}
-
-	private async Task PlayAnimationBackwards(string animation)
-	{
-		_animationPlayer.PlayBackwards(animation);
-		await ToSignal(
-			_animationPlayer,
-			AnimationPlayer.SignalName.AnimationFinished
-		);
-	}
-
+	// Function to inform player when the doors are closed (for example some text or sound)
 	private void Closed()
 	{
 		GD.Print($"Door {OpenedFlag} is closed.");

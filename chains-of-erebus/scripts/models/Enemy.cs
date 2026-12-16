@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+// Base class for all enemies, when creating an enemy class always use this class somewhere in inheritance tree
+// If impossible then change the class to make it possible
 public partial class Enemy : CharacterBody2D
 {
 	[Export] protected string _name = "";
