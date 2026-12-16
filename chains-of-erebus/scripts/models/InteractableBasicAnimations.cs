@@ -2,6 +2,8 @@ using Godot;
 using System;
 using System.Threading.Tasks;
 
+// To do: change it into a static class bruh
+
 // To do: check what happens if scenes get swapped
 
 // Main point of this class is for quicker implementations of animations that happen in many scenes and need to be awaited
