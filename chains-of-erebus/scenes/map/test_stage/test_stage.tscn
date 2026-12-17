@@ -38,3 +38,4 @@ _canBeInteractedWith = true
 [node name="Lever" parent="." unique_id=312573761 node_paths=PackedStringArray("_receiverNodes") instance=ExtResource("5_1ol3l")]
 position = Vector2(65, 43)
 _receiverNodes = [NodePath("../Door2"), NodePath("../Door3")]
+_isReusable = true
