@@ -1,7 +1,7 @@
 using Godot;
 using System.Threading.Tasks;
 
-public partial class Door : BasicAnimations, IReceiver
+public partial class Door : Node, IReceiver
 {
 	// Flag that is emitted when door is opened
 	// If this flag is already in PlayerFlags - doors get opened automatically
@@ -11,7 +11,7 @@ public partial class Door : BasicAnimations, IReceiver
 	// Levers skip over keys (wouldn't make much sense)
 	[Export] private string _keyName = "";
 	[Export] private bool _canBeInteractedWith = false;
-
+	private AnimationPlayer _animationPlayer;
 	private Interactable _interactable;
 	private GlobalFlags _flags;
 	private bool _isOpen = false;
@@ -33,7 +33,7 @@ public partial class Door : BasicAnimations, IReceiver
 		{
 			_isOpen = true;
 			_interactable.IsInteractable = false;
-			SetImmediately("open");
+			BasicAnimations.SetImmediately(_animationPlayer, "open");
 		}
 	}
 
@@ -75,7 +75,7 @@ public partial class Door : BasicAnimations, IReceiver
 
 		_interactable.IsInteractable = false;
 
-		await PlayAnimation("open");
+		await BasicAnimations.PlayAnimation(_animationPlayer, "open");
 
 		_isAnimating = false;
 	}
@@ -93,9 +93,9 @@ public partial class Door : BasicAnimations, IReceiver
 		_flags.PlayerFlags.Remove(OpenedFlag);
 
 		if (_animationPlayer.HasAnimation("close"))
-			await PlayAnimation("close");
+			await BasicAnimations.PlayAnimation(_animationPlayer, "close");
 		else
-			await PlayAnimationBackwards("open");
+			await BasicAnimations.PlayAnimationBackwards(_animationPlayer, "open");
 
 		_interactable.IsInteractable = _canBeInteractedWith;
 		_isAnimating = false;

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 
-public partial class Lever : BasicAnimations
+public partial class Lever : Node
 {
 	// Used to use Receive() method for every node that inherits IReceiver
 	[Export] private Godot.Collections.Array<Node> _receiverNodes = new();
@@ -13,6 +13,7 @@ public partial class Lever : BasicAnimations
 	[Export] private bool _isReusable;
 	private bool _isTurnedOn;
 	private bool _isBusy;
+	private AnimationPlayer _animationPlayer;
 	private Interactable _interactable;
 
 	public override void _Ready()
@@ -33,13 +34,13 @@ public partial class Lever : BasicAnimations
 
 		// Remove await and change into normal playing animations if it shouldn't wait for the animation's end
 		if (_isTurnedOn)
-			await PlayAnimation("turn_on");
+			await BasicAnimations.PlayAnimation(_animationPlayer, "turn_on");
 		else
 		{
 			if(_animationPlayer.HasAnimation("turn_off"))
-				await PlayAnimation("turn_off");
+				await BasicAnimations.PlayAnimation(_animationPlayer, "turn_off");
 			else
-				await PlayAnimationBackwards("turn_on");
+				await BasicAnimations.PlayAnimationBackwards(_animationPlayer, "turn_on");
 		}
 
 		// Starts every task at once without waiting for every single one in order, change if needed
