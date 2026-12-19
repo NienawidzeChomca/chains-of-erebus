@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cdin1jqnrg2yh" path="res://scenes/AI/training_dummy/TrainingDummy.tscn" id="4_xleks"]
 [ext_resource type="PackedScene" uid="uid://cjbllmghs8gkp" path="res://scenes/interactable_items/levers/lever.tscn" id="5_1ol3l"]
 
-[node name="TestStage" type="Node2D" unique_id=1646834036]
+[node name="TestStage" type="Node2D" unique_id=1646834036 groups=["level"]]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=673879132]
 offset_right = 171.0

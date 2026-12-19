@@ -30,6 +30,14 @@ window/stretch/aspect="expand"
 
 project/assembly_name="chains-of-erebus"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[global_group]
+
+level="where projectiles spawn"
+
 [gui]
 
 theme/custom_font="uid://djiu30c5w3x3o"
