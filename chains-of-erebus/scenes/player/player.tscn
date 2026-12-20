@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b1113ewf4g243" path="res://scenes/interactions_templates/interacting_component.tscn" id="3_gmlin"]
 [ext_resource type="Script" uid="uid://n3csrmsvtdl3" path="res://scenes/player/PlayerCombat.cs" id="4_lvxji"]
 [ext_resource type="PackedScene" uid="uid://cfcigeqdo53d8" path="res://scenes/weapons/ranged/test_gun/test_gun.tscn" id="5_p47bc"]
+[ext_resource type="PackedScene" uid="uid://be4xlsur52kmn" path="res://scenes/weapons/ranged/test_bullet/test_bullet.tscn" id="6_75vfm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
 atlas = ExtResource("2_gmlin")
@@ -64,3 +65,8 @@ color = Color(0.7058824, 0, 0, 0.45882353)
 polygon = PackedVector2Array(1, -21, 35, -21, 35, 20, 1, 20)
 
 [node name="TestGun" parent="." unique_id=580158220 instance=ExtResource("5_p47bc")]
+_bulletScene = ExtResource("6_75vfm")
+_maxSpreadDeg = 5.0
+bulletAmount = 3
+_isAuto = true
+_maxCooldown = 0.2
