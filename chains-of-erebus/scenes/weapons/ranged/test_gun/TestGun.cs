@@ -8,9 +8,20 @@ public partial class TestGun : Node2D
 	[Export] private PackedScene _bulletScene;
 	private Marker2D _muzzle;
 	private Node _parent;
-	[Export] private float _maxSpreadDeg = 0f;
-	[Export] private int bulletAmount = 1;
+
+	[Export] private int _bulletAmount = 1;
+
 	[Export] private bool _randomSpread = true;
+	// Bullets spread by x degrees into both sides, _maxSpreadDeg is max rotation from the 0deg into both sides
+	[Export] private float _maxSpreadDeg = 0f;
+
+	// Middle bullet gets swapped for x ammount of bullets going forward at the perfect angle
+	// If bullet amount is divisible by 2 it adds additional bullets on top
+	[Export] private int _frontBullets = 0;
+	// Only works if _frontBullets is above 0 - it is a max length from muzzle that a gun will spawn bullets on
+	// The bullets are spread evenly on the 2x the length  
+	[Export] private int _maxSpan = 0;
+
 	[Export] private bool _isAuto = false;
 	[Export] private double _maxCooldown = 0.1;
 	private double _curCooldown = 0;
@@ -40,19 +51,51 @@ public partial class TestGun : Node2D
 
 	private void Shoot()
 	{
-		for (int i = 0; i < bulletAmount; i++)
+		for (int i = 0; i < _bulletAmount; i++)
 		{
+			if(_frontBullets > 0 && _bulletAmount % 2 == 1 && i == _bulletAmount / 2)
+				continue;
+
 			Node2D bulletInstance = _bulletScene.Instantiate<Node2D>();
 			_parent.AddChild(bulletInstance);
 			bulletInstance.GlobalPosition = _muzzle.GlobalPosition;
 
-			if (bulletAmount <= 1 || _randomSpread)
+			if(_bulletAmount == 1 && !_randomSpread)
+				bulletInstance.GlobalRotation = GlobalRotation;
+
+			else if (_randomSpread)
 				bulletInstance.GlobalRotation = GlobalRotation + Mathf.DegToRad((float)GD.RandRange(-_maxSpreadDeg, _maxSpreadDeg));
 			else
 			{
-				float w = (float)i / (bulletAmount - 1);
+				float w = (float)i / (_bulletAmount - 1);
 				float spreadDeg = Mathf.Lerp(-_maxSpreadDeg, _maxSpreadDeg, w);
 				bulletInstance.GlobalRotation = GlobalRotation + Mathf.DegToRad(spreadDeg);
+			}
+		}
+
+		if (_frontBullets > 0)
+		{
+			if(_frontBullets == 1)
+			{
+				Node2D bulletInstance = _bulletScene.Instantiate<Node2D>();
+				_parent.AddChild(bulletInstance);
+				bulletInstance.GlobalRotation = GlobalRotation;
+				bulletInstance.GlobalPosition = _muzzle.GlobalPosition;
+			}
+			else
+			{
+				for(int i = 0; i < _frontBullets; i++)
+				{
+					Node2D bulletInstance = _bulletScene.Instantiate<Node2D>();
+					_parent.AddChild(bulletInstance);
+					bulletInstance.GlobalRotation = GlobalRotation;
+
+					float w = (float)i / (_frontBullets - 1);
+					float spreadDist = Mathf.Lerp(-_maxSpan, _maxSpan, w);
+
+					Vector2 dir = _muzzle.GlobalTransform.Y.Normalized();
+					bulletInstance.GlobalPosition = _muzzle.GlobalPosition + dir * spreadDist;
+				}
 			}
 		}
 	}
