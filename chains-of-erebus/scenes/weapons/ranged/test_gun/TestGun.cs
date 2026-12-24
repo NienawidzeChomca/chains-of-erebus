@@ -49,6 +49,16 @@ public partial class TestGun : Node2D
 		}
 	}
 
+	private Node2D InstantiateBullet()
+	{
+		Node2D bulletInstance = _bulletScene.Instantiate<Node2D>();
+		_parent.AddChild(bulletInstance);
+		bulletInstance.GlobalPosition = _muzzle.GlobalPosition;
+		bulletInstance.GlobalRotation = GlobalRotation;
+		
+		return bulletInstance;
+	}
+
 	private void Shoot()
 	{
 		for (int i = 0; i < _bulletAmount; i++)
@@ -56,12 +66,10 @@ public partial class TestGun : Node2D
 			if(_frontBullets > 0 && _bulletAmount % 2 == 1 && i == _bulletAmount / 2)
 				continue;
 
-			Node2D bulletInstance = _bulletScene.Instantiate<Node2D>();
-			_parent.AddChild(bulletInstance);
-			bulletInstance.GlobalPosition = _muzzle.GlobalPosition;
+			Node2D bulletInstance = InstantiateBullet();
 
 			if(_bulletAmount == 1 && !_randomSpread)
-				bulletInstance.GlobalRotation = GlobalRotation;
+				continue;
 
 			else if (_randomSpread)
 				bulletInstance.GlobalRotation = GlobalRotation + Mathf.DegToRad((float)GD.RandRange(-_maxSpreadDeg, _maxSpreadDeg));
@@ -76,19 +84,13 @@ public partial class TestGun : Node2D
 		if (_frontBullets > 0)
 		{
 			if(_frontBullets == 1)
-			{
-				Node2D bulletInstance = _bulletScene.Instantiate<Node2D>();
-				_parent.AddChild(bulletInstance);
-				bulletInstance.GlobalRotation = GlobalRotation;
-				bulletInstance.GlobalPosition = _muzzle.GlobalPosition;
-			}
+				InstantiateBullet();
+
 			else
 			{
 				for(int i = 0; i < _frontBullets; i++)
 				{
-					Node2D bulletInstance = _bulletScene.Instantiate<Node2D>();
-					_parent.AddChild(bulletInstance);
-					bulletInstance.GlobalRotation = GlobalRotation;
+					Node2D bulletInstance = InstantiateBullet();
 
 					float w = (float)i / (_frontBullets - 1);
 					float spreadDist = Mathf.Lerp(-_maxSpan, _maxSpan, w);
