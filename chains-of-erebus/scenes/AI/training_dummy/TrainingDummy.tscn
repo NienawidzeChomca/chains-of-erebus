@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cdin1jqnrg2yh"]
 
 [ext_resource type="Script" uid="uid://cvjlhbx8ap5np" path="res://scenes/AI/training_dummy/TrainingDummy.cs" id="1_86nfr"]
-[ext_resource type="Texture2D" uid="uid://bq3gsbayjwroh" path="res://assets/textures/temp_enemy.png" id="1_mdsb6"]
+[ext_resource type="Texture2D" uid="uid://b1g1w4fyycc3v" path="res://assets/textures/graybox/enemy.png" id="2_86nfr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fwoe2"]
 size = Vector2(38, 50)
@@ -12,8 +12,8 @@ script = ExtResource("1_86nfr")
 _name = "Training Dummy"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1321276353]
-scale = Vector2(0.1, 0.102)
-texture = ExtResource("1_mdsb6")
+scale = Vector2(0.125, 0.128)
+texture = ExtResource("2_86nfr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1051092674]
 shape = SubResource("RectangleShape2D_fwoe2")

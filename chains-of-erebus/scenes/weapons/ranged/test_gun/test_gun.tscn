@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://cfcigeqdo53d8"]
 
-[ext_resource type="Texture2D" uid="uid://rojhur7bai1x" path="res://assets/textures/icon.svg" id="1_21nak"]
 [ext_resource type="Script" uid="uid://dggg06187y2tj" path="res://scenes/weapons/ranged/test_gun/TestGun.cs" id="1_mr6wm"]
+[ext_resource type="Texture2D" uid="uid://dgxu33sxcbwcy" path="res://assets/textures/graybox/carbine.png" id="2_ao1lr"]
 
 [node name="TestGun" type="Node2D" unique_id=580158220]
 script = ExtResource("1_mr6wm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=693054531]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("1_21nak")
-offset = Vector2(30, 0)
+texture = ExtResource("2_ao1lr")
+offset = Vector2(10, 0)
+flip_h = true
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1627459235]
 position = Vector2(25, 0)

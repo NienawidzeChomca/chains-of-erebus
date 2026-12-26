@@ -1,21 +1,17 @@
 [gd_scene format=3 uid="uid://diqis0kwcdqlc"]
 
 [ext_resource type="Script" uid="uid://bb27dlx8jlmqr" path="res://scenes/player/Player.cs" id="1_dovo2"]
-[ext_resource type="Texture2D" uid="uid://dhe3vykuvmvee" path="res://assets/textures/ph_guy_idle.png" id="2_gmlin"]
+[ext_resource type="Texture2D" uid="uid://dvtj5fpg8luxh" path="res://assets/textures/graybox/player.png" id="2_75vfm"]
 [ext_resource type="PackedScene" uid="uid://b1113ewf4g243" path="res://scenes/interactions_templates/interacting_component.tscn" id="3_gmlin"]
 [ext_resource type="Script" uid="uid://n3csrmsvtdl3" path="res://scenes/player/PlayerCombat.cs" id="4_lvxji"]
 [ext_resource type="PackedScene" uid="uid://cfcigeqdo53d8" path="res://scenes/weapons/ranged/test_gun/test_gun.tscn" id="5_p47bc"]
 [ext_resource type="PackedScene" uid="uid://be4xlsur52kmn" path="res://scenes/weapons/ranged/test_bullet/test_bullet.tscn" id="6_75vfm"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
-atlas = ExtResource("2_gmlin")
-region = Rect2(5, 0, 13, 22)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_bekt7"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_lvxji")
+"texture": ExtResource("2_75vfm")
 }],
 "loop": 1,
 "name": &"default",
