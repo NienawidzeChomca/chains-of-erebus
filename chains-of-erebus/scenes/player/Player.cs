@@ -13,6 +13,8 @@ public partial class Player : CharacterBody2D
 	}
 
 	private PlayerState _currState = PlayerState.Idle;
+
+	private bool _isRunToggled = false;
 	
 	[Export] private float _walkSpeed = 150.0f;
 	[Export] private float _sprintSpeed = 225.0f;
@@ -76,6 +78,11 @@ public partial class Player : CharacterBody2D
 
 	private void ReadInput()
 	{
+		if (Input.IsActionJustPressed("toggle_run"))
+		{
+			_isRunToggled = !_isRunToggled;
+			GD.Print("run toggle: " + _isRunToggled);
+		}
 		_direction = Input.GetVector("left", "right", "up", "down")
 			.Normalized();
 		if (_direction != Vector2.Zero) _lastDirection = _direction;
@@ -122,13 +129,11 @@ public partial class Player : CharacterBody2D
 		{
 			return PlayerState.Crouching;
 		}
-		if (Input.IsActionPressed("sprint"))
-		{
-			return PlayerState.Running;
-		}
-		
-		
-		return PlayerState.Walking;
+
+		bool holdingShift = Input.IsActionPressed("sprint");
+		bool running = _isRunToggled != holdingShift;
+
+		return running ? PlayerState.Running : PlayerState.Walking;
 	}
 
 	private void ChangeState(PlayerState newState)
