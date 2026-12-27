@@ -7,6 +7,7 @@ public partial class Gun : Node2D
 	private Node _parent;
 
 
+	[Export] private int _damage = 0;
 	[ExportGroup("Projectile")]
 	[Export] private PackedScene _bulletScene;
 	[Export] private int _bulletAmount = 1;
@@ -71,6 +72,7 @@ public partial class Gun : Node2D
 		bulletInstance.GlobalRotation = GlobalRotation;
 
 		if(bulletInstance is IBullet bullet){
+			bullet.Damage = _damage;
 			bullet.MaxDistance = _maxDistance;
 			bullet.Speed = GD.RandRange(_minSpeed, _maxSpeed);
 		}

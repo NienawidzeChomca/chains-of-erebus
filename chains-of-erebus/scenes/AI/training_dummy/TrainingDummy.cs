@@ -19,7 +19,7 @@ public partial class TrainingDummy : Enemy
 		GD.Print($"Training dummy {_name} got killed");
 
 		Hide();
-		_collisionShape2D.SetDeferred("disabled", true);
+		_hurtbox.SetDeferred(Area2D.PropertyName.Monitorable, false);
 
 		await ToSignal(GetTree().CreateTimer(_respawnTime), "timeout");
 
@@ -31,7 +31,7 @@ public partial class TrainingDummy : Enemy
 		GlobalPosition = _spawnPosition;
 		_hp = _maxHp;
 
-		_collisionShape2D.SetDeferred("disabled", false);
+		_hurtbox.SetDeferred(Area2D.PropertyName.Monitorable, true);
 		Show();
 
 		GD.Print($"Training dummy {_name} respawned");

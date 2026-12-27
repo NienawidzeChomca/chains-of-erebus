@@ -32,7 +32,7 @@ project/assembly_name="chains-of-erebus"
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 [file_customization]
 
@@ -315,8 +315,8 @@ attack_main={
 
 2d_physics/layer_1="Collisions"
 2d_physics/layer_2="Interactions"
-2d_physics/layer_3="PlayerAttacks"
-2d_physics/layer_4="EnemyAttacks"
+2d_physics/layer_3="Player"
+2d_physics/layer_4="Enemies"
 
 [physics]
 

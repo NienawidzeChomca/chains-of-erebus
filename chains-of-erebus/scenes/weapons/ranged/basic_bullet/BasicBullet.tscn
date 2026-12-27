@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cla2xkk2bpxdw"]
+
+[ext_resource type="Script" uid="uid://dos7bnpjcfsb7" path="res://scenes/weapons/ranged/basic_bullet/BasicBullet.cs" id="1_lb8xm"]
+[ext_resource type="Texture2D" uid="uid://dwxtqttx8oekv" path="res://assets/textures/evil-icon.png" id="2_ebcot"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p47bc"]
+radius = 7.0
+
+[node name="BasicBullet" type="Node2D" unique_id=424729462]
+script = ExtResource("1_lb8xm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1749413391]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_ebcot")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1424357201]
+collision_layer = 0
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1892142659]
+shape = SubResource("CircleShape2D_p47bc")

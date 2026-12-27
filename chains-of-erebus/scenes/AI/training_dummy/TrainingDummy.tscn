@@ -4,10 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://b1g1w4fyycc3v" path="res://assets/textures/graybox/enemy.png" id="2_86nfr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fwoe2"]
-size = Vector2(38, 50)
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86nfr"]
+size = Vector2(28, 50)
 
 [node name="TrainingDummy" type="CharacterBody2D" unique_id=1096103498]
-collision_layer = 4
 script = ExtResource("1_86nfr")
 _name = "Training Dummy"
 
@@ -16,7 +18,17 @@ scale = Vector2(0.125, 0.125)
 texture = ExtResource("2_86nfr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1051092674]
+position = Vector2(0, 13)
 shape = SubResource("RectangleShape2D_fwoe2")
 
 [node name="RespawnTimer" type="Timer" parent="." unique_id=1097071036]
 wait_time = 3.0
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=338265478]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=434949294]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_86nfr")

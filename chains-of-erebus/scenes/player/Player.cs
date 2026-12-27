@@ -30,11 +30,11 @@ public partial class Player : CharacterBody2D
 	private Vector2 _rollDirection = Vector2.Zero;
 	private Vector2 _lastDirection = Vector2.Zero;
 
-	private PlayerCombat _combat;
+	// private PlayerCombat _combat;
 
 	public override void _Ready()
 	{
-		_combat = GetNode<PlayerCombat>("AttackArea");
+		// _combat = GetNode<PlayerCombat>("AttackArea");
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -50,7 +50,7 @@ public partial class Player : CharacterBody2D
 
 		UpdateState();
 		
-		if(Input.IsActionJustPressed("attack_main") && _currState != PlayerState.Rolling) _combat.Attack();
+		// if(Input.IsActionJustPressed("attack_main") && _currState != PlayerState.Rolling) _combat.Attack();
 
 		switch (_currState)
 		{

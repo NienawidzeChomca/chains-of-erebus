@@ -1,7 +1,7 @@
 using Godot;
 using System.Threading.Tasks;
 
-public partial class Door : Node, IReceiver
+public partial class Door : StaticBody2D, IReceiver
 {
 	// Flag that is emitted when door is opened
 	// If this flag is already in PlayerFlags - doors get opened automatically

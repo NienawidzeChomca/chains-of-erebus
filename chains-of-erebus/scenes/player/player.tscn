@@ -3,9 +3,7 @@
 [ext_resource type="Script" uid="uid://bb27dlx8jlmqr" path="res://scenes/player/Player.cs" id="1_dovo2"]
 [ext_resource type="Texture2D" uid="uid://dvtj5fpg8luxh" path="res://assets/textures/graybox/player.png" id="2_75vfm"]
 [ext_resource type="PackedScene" uid="uid://b1113ewf4g243" path="res://scenes/interactions_templates/interacting_component.tscn" id="3_gmlin"]
-[ext_resource type="Script" uid="uid://n3csrmsvtdl3" path="res://scenes/player/PlayerCombat.cs" id="4_lvxji"]
 [ext_resource type="PackedScene" uid="uid://cfcigeqdo53d8" path="res://scenes/weapons/ranged/test_gun/test_gun.tscn" id="5_p47bc"]
-[ext_resource type="PackedScene" uid="uid://be4xlsur52kmn" path="res://scenes/weapons/ranged/test_bullet/test_bullet.tscn" id="6_75vfm"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bekt7"]
 animations = [{
@@ -24,16 +22,12 @@ size = Vector2(6, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_vlew8"]
 radius = 29.017237
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fwoe2"]
-size = Vector2(34, 41)
-
 [node name="Player" type="CharacterBody2D" unique_id=259839181]
-collision_mask = 6
+collision_mask = 0
 script = ExtResource("1_dovo2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1548235471]
 sprite_frames = SubResource("SpriteFrames_bekt7")
-offset = Vector2(-2, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=38407550]
 shape = SubResource("RectangleShape2D_vlew8")
@@ -47,23 +41,9 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractingComponent" unique_id=1740380820]
 shape = SubResource("CircleShape2D_vlew8")
 
-[node name="AttackArea" type="Area2D" parent="." unique_id=1842025115]
-collision_layer = 0
-collision_mask = 4
-script = ExtResource("4_lvxji")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1898905423]
-position = Vector2(18, -0.5)
-shape = SubResource("RectangleShape2D_fwoe2")
-
-[node name="Polygon2D" type="Polygon2D" parent="AttackArea" unique_id=1926386300]
-color = Color(0.7058824, 0, 0, 0.45882353)
-polygon = PackedVector2Array(1, -21, 35, -21, 35, 20, 1, 20)
-
 [node name="TestGun" parent="." unique_id=580158220 instance=ExtResource("5_p47bc")]
-_bulletScene = ExtResource("6_75vfm")
+_damage = 5
 _bulletAmount = 8
-_maxDistance = 300
 _maxSpeed = 400
 _maxSpreadDeg = 20.0
 _maxCooldown = 0.4

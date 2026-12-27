@@ -23,19 +23,19 @@ _keyName = "test-key"
 [node name="TrainingDummy" parent="." unique_id=1096103498 instance=ExtResource("4_xleks")]
 position = Vector2(172, 52)
 
+[node name="Lever" parent="." unique_id=312573761 node_paths=PackedStringArray("_receiverNodes") instance=ExtResource("5_1ol3l")]
+position = Vector2(65, 43)
+_receiverNodes = [NodePath("../Door3"), NodePath("../Door2")]
+_isReusable = true
+
 [node name="Door" parent="." unique_id=1613437025 instance=ExtResource("4_1ol3l")]
-position = Vector2(99, 82)
+position = Vector2(103, 84)
 _keyName = "test-key"
 _canBeInteractedWith = true
 
-[node name="Door2" parent="." unique_id=1566664577 instance=ExtResource("4_1ol3l")]
-position = Vector2(10, 82)
-
-[node name="Door3" parent="." unique_id=128655812 instance=ExtResource("4_1ol3l")]
-position = Vector2(54, 83)
+[node name="Door2" parent="." unique_id=1814801176 instance=ExtResource("4_1ol3l")]
+position = Vector2(59, 84)
 _canBeInteractedWith = true
 
-[node name="Lever" parent="." unique_id=312573761 node_paths=PackedStringArray("_receiverNodes") instance=ExtResource("5_1ol3l")]
-position = Vector2(65, 43)
-_receiverNodes = [NodePath("../Door2"), NodePath("../Door3")]
-_isReusable = true
+[node name="Door3" parent="." unique_id=1807668081 instance=ExtResource("4_1ol3l")]
+position = Vector2(15, 84)
