@@ -156,6 +156,11 @@ public partial class Player : CharacterBody2D
 
 		_currState = newState;
 
+		if (_currState == PlayerState.Idle)
+		{
+			GlobalPosition = GlobalPosition.Round();
+		}
+
 		if (_currState == PlayerState.Rolling)
 		{
 			_rollDirection = _direction;
