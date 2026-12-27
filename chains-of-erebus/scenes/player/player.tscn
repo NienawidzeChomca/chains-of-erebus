@@ -62,11 +62,10 @@ polygon = PackedVector2Array(1, -21, 35, -21, 35, 20, 1, 20)
 
 [node name="TestGun" parent="." unique_id=580158220 instance=ExtResource("5_p47bc")]
 _bulletScene = ExtResource("6_75vfm")
-_bulletAmount = 3
-_randomSpread = false
-_maxSpreadDeg = 30.0
-_isAuto = true
-_maxCooldown = 0.2
-_burstCount = 2
-_frontBullets = 3
+_bulletAmount = 8
+_maxDistance = 300
+_maxSpeed = 400
+_maxSpreadDeg = 20.0
+_maxCooldown = 0.4
+_burstCount = 3
 _maxSpan = 10

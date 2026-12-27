@@ -1,17 +1,15 @@
 using Godot;
-using System;
 
-public partial class TestBullet : Node2D
+public partial class TestBullet : Node2D, IBullet
 {
-	private int _speed = 300;
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
+	public float Speed {get; set;} = 300;
+	public float MaxDistance {get; set;} = 1000;
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		Position += Transform.X * _speed * (float)delta;
+		if(MaxDistance <= 0)
+			QueueFree();
+		Position += Transform.X * Speed * (float)delta;
+		MaxDistance -= Speed * (float)delta;
 	}
 }

@@ -3,8 +3,6 @@ using System;
 
 public partial class Gun : Node2D
 {
-	// To do: make bullets disappear
-	// Change bullets
 	private Marker2D _muzzle;
 	private Node _parent;
 
@@ -12,6 +10,9 @@ public partial class Gun : Node2D
 	[ExportGroup("Projectile")]
 	[Export] private PackedScene _bulletScene;
 	[Export] private int _bulletAmount = 1;
+	[Export] private int _maxDistance = 1000;
+	[Export] private int _minSpeed = 300;
+	[Export] private int _maxSpeed = 300;
 
 
 	[ExportGroup("Spread")]
@@ -68,7 +69,12 @@ public partial class Gun : Node2D
 		_parent.AddChild(bulletInstance);
 		bulletInstance.GlobalPosition = _muzzle.GlobalPosition;
 		bulletInstance.GlobalRotation = GlobalRotation;
-		
+
+		if(bulletInstance is IBullet bullet){
+			bullet.MaxDistance = _maxDistance;
+			bullet.Speed = GD.RandRange(_minSpeed, _maxSpeed);
+		}
+
 		return bulletInstance;
 	}
 
@@ -114,7 +120,7 @@ public partial class Gun : Node2D
 					}
 				}
 			}
-			
+
 			if(j < _burstCount - 1 && _burstCooldown > 0)
 				await ToSignal(GetTree().CreateTimer(_burstCooldown), SceneTreeTimer.SignalName.Timeout);
 		}
