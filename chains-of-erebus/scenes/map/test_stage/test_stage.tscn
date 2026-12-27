@@ -3,8 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://diqis0kwcdqlc" path="res://scenes/player/player.tscn" id="1_3t7a3"]
 [ext_resource type="PackedScene" uid="uid://cv4ptv0adrg0o" path="res://scenes/interactable_items/keys/key.tscn" id="2_ugr3n"]
 [ext_resource type="PackedScene" uid="uid://dxl25akdclepo" path="res://scenes/interactable_items/doors/door.tscn" id="4_1ol3l"]
+[ext_resource type="Script" uid="uid://bhrhv6heiu7ut" path="res://scripts/models/DialogueArea.cs" id="4_efncc"]
 [ext_resource type="PackedScene" uid="uid://cdin1jqnrg2yh" path="res://scenes/AI/training_dummy/TrainingDummy.tscn" id="4_xleks"]
 [ext_resource type="PackedScene" uid="uid://cjbllmghs8gkp" path="res://scenes/interactable_items/levers/lever.tscn" id="5_1ol3l"]
+[ext_resource type="Texture2D" uid="uid://dwxtqttx8oekv" path="res://assets/textures/evil-icon.png" id="6_efncc"]
+[ext_resource type="PackedScene" uid="uid://cdqpoaydif3w6" path="res://scenes/interactions_templates/interactable.tscn" id="8_g2cd0"]
 
 [node name="TestStage" type="Node2D" unique_id=1646834036 groups=["level"]]
 
@@ -39,3 +42,15 @@ _canBeInteractedWith = true
 
 [node name="Door3" parent="." unique_id=1807668081 instance=ExtResource("4_1ol3l")]
 position = Vector2(15, 84)
+
+[node name="DbdGodot" type="Node2D" parent="." unique_id=99572551]
+position = Vector2(197, -13)
+script = ExtResource("4_efncc")
+Dialogue = "res://assets/dialogue/test_dialogue.json"
+
+[node name="Sprite2D" type="Sprite2D" parent="DbdGodot" unique_id=775226280]
+position = Vector2(9.536743e-07, 1.9073486e-06)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_efncc")
+
+[node name="Interactable" parent="DbdGodot" unique_id=1609115132 instance=ExtResource("8_g2cd0")]
