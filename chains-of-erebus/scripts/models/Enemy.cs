@@ -9,14 +9,14 @@ public partial class Enemy : CharacterBody2D
 	[Export] protected int _damage = 10;
 	[Export] protected int _maxHp = 100;
 	[Export] protected float _movementSpeed = 0.0f;
-	protected CollisionShape2D _collisionShape2D;
+	protected Area2D _hurtbox;
 	public bool IsDead => _hp <= 0;
 	protected int _hp;
 
 	public override void _Ready()
 	{
-		_collisionShape2D = GetNode<CollisionShape2D>("CollisionShape2D");
 		_hp = _maxHp;
+		_hurtbox = GetNode<Area2D>("Hurtbox");
 	}
 
 	public void TakeDamage(int amount)
