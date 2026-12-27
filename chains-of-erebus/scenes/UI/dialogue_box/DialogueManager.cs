@@ -22,6 +22,8 @@ public partial class DialogueManager : CanvasLayer
 	private DialogueNode _currentNode;
 	private Dictionary<string, DialogueNode> _dialogueNodes = new Dictionary<string, DialogueNode>();
 	private GlobalFlags _flags;
+	// tween for typewriter effect
+	private Tween _typingTween;
 
 	public override void _Ready()
 	{
@@ -115,8 +117,35 @@ public partial class DialogueManager : CanvasLayer
 		{
 			_choicesScrollContainer.Hide();
 			_dialogueScrollContainer.Show();	
+			
+			StartTypewriterEffect(_dialogueText.Text);
 		}
 
+	}
+
+	private void StartTypewriterEffect(string text)
+	{
+		_dialogueText.VisibleCharacters = 0;
+		float duration = text.Length / 25;
+
+		_typingTween = CreateTween();
+		_typingTween.TweenProperty(_dialogueText, "visible_characters", text.Length, duration);
+	}
+
+	private bool IsTyping()
+	{
+		if (_typingTween != null && _typingTween.IsRunning())
+		{
+			return true;
+		}
+
+		return false;
+	}
+
+	private void SkipTypewriter()
+	{
+		_typingTween?.Kill();
+		_dialogueText.VisibleCharacters = -1;
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
@@ -126,6 +155,12 @@ public partial class DialogueManager : CanvasLayer
 		if (@event.IsActionPressed("interact"))
 		{
 			if (_currentNode.Choices != null && _currentNode.Choices.Count > 0) return;
+			if (IsTyping())
+			{
+				GetViewport().SetInputAsHandled();
+				SkipTypewriter();
+				return;
+			}
 			
 			GetViewport().SetInputAsHandled();
 			ShowText(_currentNode.Next);
@@ -134,6 +169,8 @@ public partial class DialogueManager : CanvasLayer
 
 	private void EndDialogue()
 	{
+		_typingTween?.Kill();
+		_dialogueText.VisibleCharacters = -1;
 		IsDialogueActive = false;
 		_dialogueBox.Hide();
 		_dialogueNodes.Clear();
