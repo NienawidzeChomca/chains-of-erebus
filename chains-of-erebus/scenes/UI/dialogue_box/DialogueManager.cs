@@ -1,0 +1,154 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+public partial class DialogueManager : CanvasLayer
+{
+	public static DialogueManager Instance { get; private set; }
+	
+	// UI nodes 
+	[Export] private Control _dialogueBox;
+	[Export] private ScrollContainer _dialogueScrollContainer;
+	[Export] private Label _speakerLabel;
+	[Export] private Label _dialogueText;
+	[Export] private ScrollContainer _choicesScrollContainer;
+	[Export] private VBoxContainer _choicesContainer;
+
+	public bool IsDialogueActive = false;
+
+	private DialogueNode _currentNode;
+	private Dictionary<string, DialogueNode> _dialogueNodes = new Dictionary<string, DialogueNode>();
+	private GlobalFlags _flags;
+
+	public override void _Ready()
+	{
+		Instance = this;
+		_dialogueBox.Hide();
+		_flags = GetNode<GlobalFlags>("/root/GlobalFlags");
+	}
+
+	public void StartDialogue(string jsonDialoguePath)
+	{
+		GD.Print($"dialogue start called '{jsonDialoguePath}'");
+		if (IsDialogueActive) return;
+
+		IsDialogueActive = true;
+
+		if (!FileAccess.FileExists(jsonDialoguePath))
+		{
+			GD.PrintErr("could not find dialogue :(");
+			return;
+		}
+
+		using var file = FileAccess.Open(jsonDialoguePath, FileAccess.ModeFlags.Read);
+		string json = file.GetAsText();
+		var dialogueData = JsonSerializer.Deserialize<DialogueData>(json);
+
+		_dialogueNodes = dialogueData.Nodes.ToDictionary(node => node.Id, node => node);
+
+		IsDialogueActive = true;
+		_dialogueBox.Show();
+		ShowText("start");
+		
+	}
+
+	private bool ConditionsFulfilled(List<string> requiredFlags, List<string> forbiddenFlags)
+	{
+		bool hasAllRequired = requiredFlags == null || requiredFlags.All(requiredFlag => _flags.PlayerFlags.Contains(requiredFlag));
+		bool hasAnyForbidden = forbiddenFlags != null && forbiddenFlags.Any(forbiddenFlag => _flags.PlayerFlags.Contains(forbiddenFlag));
+
+		return hasAllRequired && !hasAnyForbidden;
+	}
+
+	private void ShowText(string nodeId)
+	{
+		if (string.IsNullOrEmpty(nodeId))
+		{
+			EndDialogue();
+			return;
+		}
+		_currentNode = _dialogueNodes[nodeId];
+		_speakerLabel.Text = _currentNode.Speaker;
+		_dialogueText.Text = _currentNode.Text;
+		
+		foreach (var child in _choicesContainer.GetChildren())
+		{
+			child.QueueFree();
+		}
+
+		var availableChoices = _currentNode.Choices?
+			.Where(choice => ConditionsFulfilled(choice.RequiredFlags, choice.ForbiddenFlags))
+			.ToList();
+
+		if (availableChoices != null && availableChoices.Count > 0)
+		{
+			foreach (var choice in availableChoices)
+			{
+				var button = new Button();
+				button.Text = choice.Text;
+				button.Pressed += () => ShowText(choice.Next);
+				_choicesContainer.AddChild(button);
+			}
+			_choicesScrollContainer.Show();
+			_dialogueScrollContainer.Hide();
+		}
+		else
+		{
+			_choicesScrollContainer.Hide();
+			_dialogueScrollContainer.Show();	
+		}
+
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (!IsDialogueActive || _currentNode == null) return;
+
+		if (@event.IsActionPressed("interact"))
+		{
+			if (_currentNode.Choices != null && _currentNode.Choices.Count > 0) return;
+			
+			GetViewport().SetInputAsHandled();
+			ShowText(_currentNode.Next);
+		}
+	}
+
+	private void EndDialogue()
+	{
+		IsDialogueActive = false;
+		_dialogueBox.Hide();
+		_dialogueNodes.Clear();
+		_currentNode = null;
+	}
+
+
+	public class DialogueData
+	{
+		[JsonPropertyName("conversation_id")] public string ConversationId { get; set; }
+		[JsonPropertyName("nodes")] public List<DialogueNode> Nodes { get; set; }
+	}
+
+	public class DialogueNode
+	{
+		[JsonPropertyName("id")] public string Id { get; set; }
+		
+		[JsonPropertyName("speaker")] public string Speaker { get; set; }
+		
+		[JsonPropertyName("text")] public string Text { get; set; }
+		
+		[JsonPropertyName("choices")] public List<DialogueChoice> Choices { get; set; }
+		
+		[JsonPropertyName("next")] public string Next { get; set; }
+	}
+
+	public class DialogueChoice
+	{
+		[JsonPropertyName("text")] public string Text { get; set; }
+		[JsonPropertyName("next")] public string Next { get; set; }
+		[JsonPropertyName("required_flags")] public List<string> RequiredFlags { get; set; }
+		[JsonPropertyName("forbidden_flags")] public List<string> ForbiddenFlags { get; set; }
+	}
+}

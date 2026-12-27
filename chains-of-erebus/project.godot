@@ -18,6 +18,7 @@ config/icon="uid://rojhur7bai1x"
 [autoload]
 
 GlobalFlags="*uid://bkxlbmjdn2xh3"
+DialogueManager="*uid://dclf10ypbf81h"
 
 [display]
 

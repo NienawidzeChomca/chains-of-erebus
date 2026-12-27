@@ -3,8 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://diqis0kwcdqlc" path="res://scenes/player/player.tscn" id="1_3t7a3"]
 [ext_resource type="PackedScene" uid="uid://cv4ptv0adrg0o" path="res://scenes/interactable_items/keys/key.tscn" id="2_ugr3n"]
 [ext_resource type="PackedScene" uid="uid://dxl25akdclepo" path="res://scenes/interactable_items/doors/door.tscn" id="4_1ol3l"]
+[ext_resource type="Script" uid="uid://bhrhv6heiu7ut" path="res://scripts/models/DialogueArea.cs" id="4_efncc"]
 [ext_resource type="PackedScene" uid="uid://cdin1jqnrg2yh" path="res://scenes/AI/training_dummy/TrainingDummy.tscn" id="4_xleks"]
 [ext_resource type="PackedScene" uid="uid://cjbllmghs8gkp" path="res://scenes/interactable_items/levers/lever.tscn" id="5_1ol3l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(64, 71)
 
 [node name="TestStage" type="Node2D" unique_id=1646834036]
 
@@ -23,6 +27,14 @@ _keyName = "test-key"
 [node name="TrainingDummy" parent="." unique_id=1096103498 instance=ExtResource("4_xleks")]
 position = Vector2(172, 52)
 
+[node name="Area2D" type="Area2D" parent="TrainingDummy" unique_id=475113372]
+script = ExtResource("4_efncc")
+Dialogue = "res://assets/dialogue/test_dialogue.json"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrainingDummy/Area2D" unique_id=982972314]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
 [node name="Door" parent="." unique_id=1613437025 instance=ExtResource("4_1ol3l")]
 position = Vector2(99, 82)
 _keyName = "test-key"
@@ -35,7 +47,6 @@ position = Vector2(10, 82)
 position = Vector2(54, 83)
 _canBeInteractedWith = true
 
-[node name="Lever" parent="." unique_id=312573761 node_paths=PackedStringArray("_receiverNodes") instance=ExtResource("5_1ol3l")]
+[node name="Lever" parent="." unique_id=312573761 instance=ExtResource("5_1ol3l")]
 position = Vector2(65, 43)
-_receiverNodes = [NodePath("../Door2"), NodePath("../Door3")]
 _isReusable = true
