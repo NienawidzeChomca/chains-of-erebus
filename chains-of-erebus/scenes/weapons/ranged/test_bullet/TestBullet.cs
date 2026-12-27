@@ -3,7 +3,7 @@ using Godot;
 public partial class TestBullet : Node2D, IBullet
 {
 	public float Speed {get; set;} = 300;
-	public float MaxDistance {get; set;} = 1000;
+	public float MaxDistance {get; set;} = 300;
 
 	public override void _Process(double delta)
 	{

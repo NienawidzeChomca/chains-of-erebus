@@ -10,7 +10,7 @@ public partial class Gun : Node2D
 	[ExportGroup("Projectile")]
 	[Export] private PackedScene _bulletScene;
 	[Export] private int _bulletAmount = 1;
-	[Export] private int _maxDistance = 1000;
+	[Export] private int _maxDistance = 300;
 	[Export] private int _minSpeed = 300;
 	[Export] private int _maxSpeed = 300;
 
