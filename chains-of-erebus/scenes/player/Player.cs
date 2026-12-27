@@ -41,6 +41,15 @@ public partial class Player : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		// stop player movement if dialogue is active
+		if (DialogueManager.Instance != null && DialogueManager.Instance.IsDialogueActive)
+		{
+			Velocity = Vector2.Zero;
+			ChangeState(PlayerState.Idle);
+			return;
+		}
+		
+		
 		float deltaTime = (float)delta;
 
 		ReadInput();
