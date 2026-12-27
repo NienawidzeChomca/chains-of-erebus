@@ -49,9 +49,12 @@ public partial class DialogueManager : CanvasLayer
 
 		_dialogueNodes = dialogueData.Nodes.ToDictionary(node => node.Id, node => node);
 
+		string startNode = dialogueData.Conversations?
+			.FirstOrDefault(c => ConditionsFulfilled(c.RequiredFlags, c.ForbiddenFlags))?.StartNode ?? "start";
+
 		IsDialogueActive = true;
 		_dialogueBox.Show();
-		ShowText("start");
+		ShowText(startNode);
 		
 	}
 
@@ -71,6 +74,12 @@ public partial class DialogueManager : CanvasLayer
 			return;
 		}
 		_currentNode = _dialogueNodes[nodeId];
+
+		if (!string.IsNullOrEmpty(_currentNode.SetFlag))
+		{
+			_flags.PlayerFlags.Add(_currentNode.SetFlag);
+		}
+		
 		_speakerLabel.Text = _currentNode.Speaker;
 		_dialogueText.Text = _currentNode.Text;
 		
@@ -89,7 +98,14 @@ public partial class DialogueManager : CanvasLayer
 			{
 				var button = new Button();
 				button.Text = choice.Text;
-				button.Pressed += () => ShowText(choice.Next);
+				button.Pressed += () =>
+				{
+					if (!string.IsNullOrEmpty(choice.SetFlag))
+					{
+						_flags.PlayerFlags.Add(choice.SetFlag);
+					}
+					ShowText(choice.Next);
+				};
 				_choicesContainer.AddChild(button);
 			}
 			_choicesScrollContainer.Show();
@@ -123,11 +139,15 @@ public partial class DialogueManager : CanvasLayer
 		_dialogueNodes.Clear();
 		_currentNode = null;
 	}
-
-
+	
+	// Dialogue classes
+	
 	public class DialogueData
 	{
 		[JsonPropertyName("conversation_id")] public string ConversationId { get; set; }
+		
+		[JsonPropertyName("conversations")] public List<ConversationData> Conversations { get; set; }
+		
 		[JsonPropertyName("nodes")] public List<DialogueNode> Nodes { get; set; }
 	}
 
@@ -142,13 +162,29 @@ public partial class DialogueManager : CanvasLayer
 		[JsonPropertyName("choices")] public List<DialogueChoice> Choices { get; set; }
 		
 		[JsonPropertyName("next")] public string Next { get; set; }
+		
+		[JsonPropertyName("set_flag")] public string SetFlag { get; set; }
 	}
 
 	public class DialogueChoice
 	{
 		[JsonPropertyName("text")] public string Text { get; set; }
+		
 		[JsonPropertyName("next")] public string Next { get; set; }
+		
 		[JsonPropertyName("required_flags")] public List<string> RequiredFlags { get; set; }
+		
+		[JsonPropertyName("forbidden_flags")] public List<string> ForbiddenFlags { get; set; }
+		
+		[JsonPropertyName("set_flag")] public string SetFlag { get; set; }
+	}
+
+	public class ConversationData
+	{
+		[JsonPropertyName("start_node")] public string StartNode { get; set; }
+		
+		[JsonPropertyName("required_flags")] public List<string> RequiredFlags { get; set; }
+		
 		[JsonPropertyName("forbidden_flags")] public List<string> ForbiddenFlags { get; set; }
 	}
 }

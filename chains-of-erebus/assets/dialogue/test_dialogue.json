@@ -1,11 +1,29 @@
 {
 	"conversation_id": "dbd_quest",
+	"conversations": [
+		{
+			"start_node": "hater_start",
+			"required_flags": ["dbd_hater"],
+			"forbidden_flags": []
+		},
+		{
+			"start_node": "start",
+			"required_flags": [],
+			"forbidden_flags": ["dbd_hater"]
+		}
+	],
 	"nodes": [
 		{
 			"id": "start",
 			"speaker": "Godot",
 			"text": "Hello. I am Godot. The creator of Godot.",
 			"next": "response"
+		},
+		{
+			"id": "hater_start",
+			"speaker": "Godot",
+			"text": "Hello. I am Godot. I remember that you hate Dbd.",
+			"next": "question"
 		},
 		{
 			"id": "response",
@@ -23,7 +41,8 @@
 				},
 				{
 					"text": "nie lubie grac w dbd",
-					"next": "dbd_hate_response"
+					"next": "dbd_hate_response",
+					"set_flag": "dbd_hater"
 				},
 				{
 					"text": "nie mam klucza :(",
@@ -32,7 +51,8 @@
 				},
 				{
 					"text": "ja bardzo lubie grac w dbd",
-					"next": "dbd_answer"
+					"next": "dbd_answer",
+					"forbidden_flags": ["dbd_hater"]
 				},
 				{
 					"text": "mam klucz",
