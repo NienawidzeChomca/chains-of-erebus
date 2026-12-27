@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cfcigeqdo53d8"]
 
-[ext_resource type="Script" uid="uid://dggg06187y2tj" path="res://scenes/weapons/ranged/test_gun/TestGun.cs" id="1_mr6wm"]
+[ext_resource type="Script" uid="uid://dggg06187y2tj" path="res://scenes/weapons/ranged/test_gun/Gun.cs" id="1_mr6wm"]
 [ext_resource type="Texture2D" uid="uid://dgxu33sxcbwcy" path="res://assets/textures/graybox/carbine.png" id="2_ao1lr"]
+
 
 [node name="TestGun" type="Node2D" unique_id=580158220]
 script = ExtResource("1_mr6wm")
