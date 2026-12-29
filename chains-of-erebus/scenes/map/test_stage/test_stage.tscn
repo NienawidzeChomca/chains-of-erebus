@@ -24,7 +24,7 @@ position = Vector2(122, 3)
 _keyName = "test-key"
 
 [node name="TrainingDummy" parent="." unique_id=1096103498 instance=ExtResource("4_xleks")]
-position = Vector2(172, 52)
+position = Vector2(171, 49)
 
 [node name="Lever" parent="." unique_id=312573761 node_paths=PackedStringArray("_receiverNodes") instance=ExtResource("5_1ol3l")]
 position = Vector2(65, 43)

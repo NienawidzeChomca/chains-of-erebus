@@ -1,41 +1,95 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 // Base class for all enemies, when creating an enemy class always use this class somewhere in inheritance tree
 // If impossible then change the class to make it possible
+
+public enum AlertLevel
+{
+  CURIOUS,
+  SUSPECTING,
+  ALERT,
+  MAX_ENUM = Int32.MaxValue
+};
+
 public partial class Enemy : CharacterBody2D
 {
-	[Export] protected string _name = "";
-	[Export] protected int _damage = 10;
-	[Export] protected int _maxHp = 100;
-	[Export] protected float _movementSpeed = 0.0f;
-	protected Area2D _hurtbox;
-	public bool IsDead => _hp <= 0;
-	protected int _hp;
+	[Export] protected string name = "";
+	[Export] protected int damage = 10;
+	[Export] protected int maxHp = 100;
+	[Export] protected float movementSpeed = 0.0f;
+
+	protected Area2D hurtbox;
+
+	public bool isDead =>hp <= 0;
+	protected int hp;
+
+  protected float mHearingRadius = 0;
+  protected float mSightRadius = 0;
+
+  // zadnego animationplayera nie robie pierdole
+
+  protected AlertLevel mAlertLevel;
+
+  // ciagnij sie z pathfindingiem 
+
+
 
 	public override void _Ready()
 	{
-		_hp = _maxHp;
-		_hurtbox = GetNode<Area2D>("Hurtbox");
+		hp = maxHp;
+		hurtbox = GetNode<Area2D>("Hurtbox");
 	}
 
 
 
 	public void TakeDamage(int amount)
 	{
-		if (amount <= 0 || IsDead) return;
+		if (amount <= 0 || isDead) return;
 
-		_hp = Math.Max(0, _hp - amount);
+		hp = Math.Max(0, hp - amount);
 
-		GD.Print($"Enemy {_name} took {amount} damage. Hp: {_hp}");
+		GD.Print($"Enemy {name} took {amount} damage. Hp: {hp}");
 
-		if(_hp == 0) Die();
+		if(hp == 0) Die();
 	}
 
 	protected virtual void Die()
 	{
-		GD.Print($"Enemy {_name} got killed");
+		GD.Print($"Enemy {name} got killed");
 		
 		QueueFree();
 	}
+}
+
+public sealed partial class RangedEnemy : Enemy
+{
+
+}
+public sealed partial class MeleeEnemy : Enemy
+{
+
+}
+
+public enum CoordinationLevel
+{
+  HORDE,
+  UNIT,
+  PACK,
+  DISARRAY,
+  MAX_ENUM = Int32.MaxValue 
+};
+
+public sealed  partial class EnemyGroup : Node2D
+{
+  [Export] private CoordinationLevel mCoordLevel;
+
+  private List<Enemy> mUnits = new List<Enemy>();
+
+  public override void _Ready()
+  {
+	foreach(Enemy child in GetChildren())
+	  mUnits.Add(child);
+  }
 }
