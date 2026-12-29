@@ -17,6 +17,8 @@ public partial class Enemy : CharacterBody2D
 		_hp = _maxHp;
 	}
 
+
+
 	public void TakeDamage(int amount)
 	{
 		if (amount <= 0 || IsDead) return;
