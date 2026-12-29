@@ -1,15 +1,22 @@
 using Godot;
 using System.Threading.Tasks;
 
-public partial class Door : Node, IReceiver
+public partial class Door : StaticBody2D, IReceiver
 {
-	[Export] public string _openedFlag;
+	// Flag that is emitted when door is opened
+	// If this flag is already in PlayerFlags - doors get opened automatically
+	[Export] public string OpenedFlag;
+	
+	// Only matters when doors are interactable, if empty then doors need no key to be opened
+	// Levers skip over keys (wouldn't make much sense)
 	[Export] private string _keyName = "";
 	[Export] private bool _canBeInteractedWith = false;
-
-	private Interactable _interactable;
 	private AnimationPlayer _animationPlayer;
+	private Interactable _interactable;
 	private GlobalFlags _flags;
+	private bool _isOpen = false;
+	private bool _isAnimating = false;
+	private bool HasFlag => !string.IsNullOrWhiteSpace(OpenedFlag);
 
 	public override void _Ready()
 	{
@@ -17,26 +24,31 @@ public partial class Door : Node, IReceiver
 		_interactable = GetNode<Interactable>("Interactable");
 		_flags = GetNode<GlobalFlags>("/root/GlobalFlags");
 
-		_interactable.Monitorable = _canBeInteractedWith;
-		_interactable.Interact = _canBeInteractedWith ? TryToOpen : null;
+		_interactable.IsInteractable = _canBeInteractedWith;
+		
+		if (_canBeInteractedWith)
+			_interactable.Interact += TryToOpen;
 
-		if (IsOpened)
-			SetOpenedImmediately();
+		if (HasFlag && _flags.PlayerFlags.Contains(OpenedFlag))
+		{
+			_isOpen = true;
+			_interactable.IsInteractable = false;
+			BasicAnimations.SetImmediately(_animationPlayer, "open");
+		}
 	}
 
-	private bool IsOpened => _flags.PlayerFlags.Contains(_openedFlag);
-
-	public async Task ReceiveSignal(bool value = true)
+	public async Task Receive(bool value = true)
 	{
-		if (IsOpened)
-			await Close();
-		else
+		if (value)
 			await Open();
+		else
+			await Close();
 	}
 
+	// Function when player tries to interact with the doors, is skipped when using Receive()
 	private Task TryToOpen()
 	{
-		GD.Print($"Door {_openedFlag} was interacted with.");
+		GD.Print($"Door {OpenedFlag} was interacted with.");
 
 		if (!string.IsNullOrEmpty(_keyName) &&
 			!_flags.PlayerFlags.Contains(_keyName))
@@ -50,63 +62,48 @@ public partial class Door : Node, IReceiver
 
 	private async Task Open()
 	{
-		if (IsOpened)
+		if (_isOpen || _isAnimating)
 			return;
 
-		GD.Print($"Door {_openedFlag} got opened.");
+		GD.Print($"Door {OpenedFlag} got opened.");
 
-		_flags.PlayerFlags.Add(_openedFlag);
-		_interactable.Monitorable = false;
+		_isOpen = true;
+		_isAnimating = true;
 
-		await PlayAnimation("open");
+		if (HasFlag)
+			_flags.PlayerFlags.Add(OpenedFlag);
+
+		_interactable.IsInteractable = false;
+
+		await BasicAnimations.PlayAnimation(_animationPlayer, "open");
+
+		_isAnimating = false;
 	}
 
 	private async Task Close()
 	{
-		if (!IsOpened)
+		if (!_isOpen || _isAnimating)
 			return;
 
-		GD.Print($"Door {_openedFlag} got closed.");
+		GD.Print($"Door {OpenedFlag} got closed.");
 
-		_flags.PlayerFlags.Remove(_openedFlag);
-		_interactable.Monitorable = _canBeInteractedWith;
+		_isOpen = false;
+		_isAnimating = true;
+
+		_flags.PlayerFlags.Remove(OpenedFlag);
 
 		if (_animationPlayer.HasAnimation("close"))
-			await PlayAnimation("close");
+			await BasicAnimations.PlayAnimation(_animationPlayer, "close");
 		else
-			await PlayAnimationBackwards("open");
+			await BasicAnimations.PlayAnimationBackwards(_animationPlayer, "open");
+
+		_interactable.IsInteractable = _canBeInteractedWith;
+		_isAnimating = false;
 	}
 
-	private void SetOpenedImmediately()
-	{
-		_interactable.Monitorable = false;
-		_animationPlayer.Play("open");
-		_animationPlayer.Seek(
-			_animationPlayer.CurrentAnimationLength,
-			true
-		);
-	}
-
-	private async Task PlayAnimation(string animation)
-	{
-		_animationPlayer.Play(animation);
-		await ToSignal(
-			_animationPlayer,
-			AnimationPlayer.SignalName.AnimationFinished
-		);
-	}
-
-	private async Task PlayAnimationBackwards(string animation)
-	{
-		_animationPlayer.PlayBackwards(animation);
-		await ToSignal(
-			_animationPlayer,
-			AnimationPlayer.SignalName.AnimationFinished
-		);
-	}
-
+	// Function to inform player when the doors are closed (for example some text or sound)
 	private void Closed()
 	{
-		GD.Print($"Door {_openedFlag} is closed.");
+		GD.Print($"Door {OpenedFlag} is closed.");
 	}
 }

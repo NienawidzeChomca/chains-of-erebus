@@ -1,0 +1,82 @@
+{
+	"conversation_id": "dbd_quest",
+	"conversations": [
+		{
+			"start_node": "hater_start",
+			"required_flags": ["dbd_hater"],
+			"forbidden_flags": []
+		},
+		{
+			"start_node": "start",
+			"required_flags": [],
+			"forbidden_flags": ["dbd_hater"]
+		}
+	],
+	"nodes": [
+		{
+			"id": "start",
+			"speaker": "Godot",
+			"text": "Hello. I am Godot. The creator of Godot.",
+			"next": "response"
+		},
+		{
+			"id": "hater_start",
+			"speaker": "Godot",
+			"text": "Hello. I am Godot. I remember that you hate Dbd.",
+			"next": "question"
+		},
+		{
+			"id": "response",
+			"speaker": "Jan Gracz",
+			"text": "Cześć nie umiem mówić po ukraińsku",
+			"next": "question"
+		},
+		{
+			"id": "question",
+			"speaker": "Jan Gracz",
+			"choices": [
+				{
+					"text": "pa",
+					"next": null
+				},
+				{
+					"text": "nie lubie grac w dbd",
+					"next": "dbd_hate_response",
+					"set_flag": "dbd_hater"
+				},
+				{
+					"text": "nie mam klucza :(",
+					"next": null,
+					"forbidden_flags": ["test-key"]
+				},
+				{
+					"text": "ja bardzo lubie grac w dbd",
+					"next": "dbd_answer",
+					"forbidden_flags": ["dbd_hater"]
+				},
+				{
+					"text": "mam klucz",
+					"next": "keys_answer",
+					"required_flags": ["test-key"]
+				}
+			]
+		},
+		{
+			"id": "dbd_answer",
+			"speaker": "Godot",
+			"text": "Bro, i love dbd too, dbd is amazing, what is your favorite dbd character? Mine is the killer which chases you and kills you! Hahahahah i  love dbd but i dont love Kamil Wiesiołek but dont tell him. Kamil doesnt know that,hes something like a yandere, he would murder me if he learned that i dont actually love him and im only in a relationship with him because i like how he smells like garlic.",
+			"next": null
+		},
+		{
+			"id": "keys_answer",
+			"speaker": "Godot",
+			"text": "Congratulations on collecting your first key.",
+			"next": null
+		},
+		{
+			"id": "dbd_hate_response",
+			"speaker": "Godot",
+			"text": "Bro, i love dbd. I wont tolerate this disrespect to my face. We have nothing to discuss. Goodbye."
+		}
+	]
+}

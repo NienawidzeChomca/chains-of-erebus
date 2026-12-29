@@ -3,9 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://diqis0kwcdqlc" path="res://scenes/player/player.tscn" id="1_3t7a3"]
 [ext_resource type="PackedScene" uid="uid://cv4ptv0adrg0o" path="res://scenes/interactable_items/keys/key.tscn" id="2_ugr3n"]
 [ext_resource type="PackedScene" uid="uid://dxl25akdclepo" path="res://scenes/interactable_items/doors/door.tscn" id="4_1ol3l"]
+[ext_resource type="Script" uid="uid://bhrhv6heiu7ut" path="res://scripts/models/DialogueArea.cs" id="4_efncc"]
 [ext_resource type="PackedScene" uid="uid://cdin1jqnrg2yh" path="res://scenes/AI/training_dummy/TrainingDummy.tscn" id="4_xleks"]
+[ext_resource type="PackedScene" uid="uid://cjbllmghs8gkp" path="res://scenes/interactable_items/levers/lever.tscn" id="5_1ol3l"]
+[ext_resource type="Texture2D" uid="uid://dwxtqttx8oekv" path="res://assets/textures/evil-icon.png" id="6_efncc"]
+[ext_resource type="PackedScene" uid="uid://cdqpoaydif3w6" path="res://scenes/interactions_templates/interactable.tscn" id="8_g2cd0"]
 
-[node name="TestStage" type="Node2D" unique_id=1646834036]
+[node name="TestStage" type="Node2D" unique_id=1646834036 groups=["level"]]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=673879132]
 offset_right = 171.0
@@ -22,17 +26,31 @@ _keyName = "test-key"
 [node name="TrainingDummy" parent="." unique_id=1096103498 instance=ExtResource("4_xleks")]
 position = Vector2(172, 52)
 
+[node name="Lever" parent="." unique_id=312573761 node_paths=PackedStringArray("_receiverNodes") instance=ExtResource("5_1ol3l")]
+position = Vector2(65, 43)
+_receiverNodes = [NodePath("../Door3"), NodePath("../Door2")]
+_isReusable = true
+
 [node name="Door" parent="." unique_id=1613437025 instance=ExtResource("4_1ol3l")]
-position = Vector2(99, 82)
-_openedFlag = "test-door-1"
+position = Vector2(103, 84)
 _keyName = "test-key"
 _canBeInteractedWith = true
 
-[node name="Door2" parent="." unique_id=1566664577 instance=ExtResource("4_1ol3l")]
-position = Vector2(10, 82)
-_openedFlag = "test-door-3"
-
-[node name="Door3" parent="." unique_id=128655812 instance=ExtResource("4_1ol3l")]
-position = Vector2(54, 83)
-_openedFlag = "test-door-2"
+[node name="Door2" parent="." unique_id=1814801176 instance=ExtResource("4_1ol3l")]
+position = Vector2(59, 84)
 _canBeInteractedWith = true
+
+[node name="Door3" parent="." unique_id=1807668081 instance=ExtResource("4_1ol3l")]
+position = Vector2(15, 84)
+
+[node name="DbdGodot" type="Node2D" parent="." unique_id=99572551]
+position = Vector2(197, -13)
+script = ExtResource("4_efncc")
+Dialogue = "res://assets/dialogue/test_dialogue.json"
+
+[node name="Sprite2D" type="Sprite2D" parent="DbdGodot" unique_id=775226280]
+position = Vector2(9.536743e-07, 1.9073486e-06)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_efncc")
+
+[node name="Interactable" parent="DbdGodot" unique_id=1609115132 instance=ExtResource("8_g2cd0")]

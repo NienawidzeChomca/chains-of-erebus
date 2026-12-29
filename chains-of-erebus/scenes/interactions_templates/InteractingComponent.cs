@@ -17,14 +17,15 @@ public partial class InteractingComponent : Area2D
 	{
 		if (_currentInteractions.Count > 0 && CanInteract)
 		{
-			_nearest = _currentInteractions.MinBy(
-				area => GlobalPosition.DistanceSquaredTo(area.GlobalPosition)
-			);
+			_nearest = _currentInteractions
+				.Where(area => area.IsInteractable)
+				.MinBy(area => GlobalPosition.DistanceSquaredTo(area.GlobalPosition));
 		}
 		else
 		{
 			_nearest = null;
 		}
+		// GD.Print($"Can interact: {CanInteract}"); // for debugging
 	}
 
 	public override async void _Input(InputEvent @event)
@@ -46,7 +47,7 @@ public partial class InteractingComponent : Area2D
 
 	private void OnAreaEntered(Area2D area)
 	{
-		if (area is Interactable interactable && interactable.IsInteractable)
+		if (area is Interactable interactable)
 		{
 			_currentInteractions.Add(interactable);
 		}
@@ -54,7 +55,7 @@ public partial class InteractingComponent : Area2D
 
 	private void OnAreaExited(Area2D area)
 	{
-		if (area is Interactable interactable && interactable.IsInteractable)
+		if (area is Interactable interactable)
 		{
 			_currentInteractions.Remove(interactable);
 		}

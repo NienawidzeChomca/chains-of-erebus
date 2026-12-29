@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cjbllmghs8gkp"]
+
+[ext_resource type="Script" uid="uid://4rvd8ecg4o7" path="res://scenes/interactable_items/levers/Lever.cs" id="1_7eggk"]
+[ext_resource type="Texture2D" uid="uid://rojhur7bai1x" path="res://assets/textures/icon.svg" id="1_lc4fv"]
+[ext_resource type="PackedScene" uid="uid://cdqpoaydif3w6" path="res://scenes/interactions_templates/interactable.tscn" id="2_7eggk"]
+[ext_resource type="Texture2D" uid="uid://dwxtqttx8oekv" path="res://assets/textures/evil-icon.png" id="3_rv0lx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7eggk"]
+atlas = ExtResource("1_lc4fv")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ck32x"]
+atlas = ExtResource("3_rv0lx")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_126ht"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7eggk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ck32x")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_rvlom"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_btpf1"]
+resource_name = "turn_on"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h773s"]
+_data = {
+&"RESET": SubResource("Animation_rvlom"),
+&"turn_on": SubResource("Animation_btpf1")
+}
+
+[node name="Lever" type="Node2D" unique_id=312573761]
+script = ExtResource("1_7eggk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2102107457]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_126ht")
+
+[node name="Interactable" parent="." unique_id=1609115132 instance=ExtResource("2_7eggk")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1055733649]
+libraries/ = SubResource("AnimationLibrary_h773s")
