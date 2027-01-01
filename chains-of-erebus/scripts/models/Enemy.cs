@@ -28,6 +28,8 @@ public partial class Enemy : CharacterBody2D
   protected float mHearingRadius = 0;
   protected float mSightRadius = 0;
 
+  protected UInt16 mDamage = 0;
+
   // zadnego animationplayera nie robie pierdole
 
   protected AlertLevel mAlertLevel;
@@ -65,11 +67,34 @@ public partial class Enemy : CharacterBody2D
 
 public sealed partial class RangedEnemy : Enemy
 {
+  [Export] private float mRange = 0.0f;
 
+  public override void _Ready()
+  {
+    base._Ready();
+
+  }
+
+  protected override void Die()
+  {
+    GD.Print($"Ranged Enemy {name} got killed");
+
+    QueueFree();
+  }
 }
 public sealed partial class MeleeEnemy : Enemy
 {
+  public override void _Ready()
+  {
+    base._Ready();
+  }
 
+  protected override void Die()
+  {
+    GD.Print($"Melee Enemy {name} got killed");
+
+    QueueFree();
+  }
 }
 
 public enum CoordinationLevel
